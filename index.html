@@ -1,17 +1,54 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AVENIR Logo Maker</title>
-<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}.box{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:500px;margin:auto}input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}button{background:#f59e0b;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer;width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.logo{height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:900;font-size:28px}.pay{display:none;margin-top:15px;background:#ecfdf5;color:#065f46;padding:12px;border-radius:12px}</style>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;color:white;text-align:center;padding:20px}
+.lang button{background:#1e293b;color:white;border:1px solid #334155;padding:8px 16px;border-radius:20px;cursor:pointer;margin:0 4px}
+.lang button.active{background:#facc15;color:black;font-weight:bold}
+.card{background:white;color:#111827;max-width:520px;margin:0 auto;padding:25px;border-radius:20px;text-align:start}
+h1{font-size:32px;margin:5px 0}
+p.sub{color:#64748b}
+label{font-weight:bold;display:block;margin-top:15px}
+input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:6px;font-size:16px}
+.btn{width:100%;background:#facc15;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.logoBox{background:#0f172a;border-radius:14px;height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px}
+.logoBox b{font-size:22px}
+.logoBox span{font-size:12px;opacity:.8}
+</style>
 </head>
-<body><h1>🎨 AVENIR Logo Maker</h1><p>ولد شعار احترافي بثواني</p>
-<div class="box">
-<input id="name" placeholder="اسم شركتك" value="AVENIR">
-<select id="color"><option value="#0ea5e9,#f59e0b">ازرق + ذهبي</option><option value="#111827,#f59e0b">اسود + ذهبي</option><option value="#7c3aed,#ec4899">بنفسجي + وردي</option><option value="#059669,#10b981">اخضر</option></select>
-<select id="style"><option value="minimal">بسيط</option><option value="bold">قوي</option><option value="luxury">فخم</option></select>
-<button onclick="generate()">ولد 4 شعارات ✨</button>
-<div class="grid" id="result"></div>
-<div class="pay" id="pay">✅ عجبك لوغو؟<br><br><button onclick="alert('هون منحط رابط الدفع')">تحميل بجودة عالية - 9$ 💰</button></div>
+<body>
+<div class="lang">
+<button onclick="setLang('ar')" id="b-ar" class="active">العربية</button>
+<button onclick="setLang('fr')" id="b-fr">Français</button>
+<button onclick="setLang('en')" id="b-en">English</button>
 </div>
-<script>function generate(){let name=document.getElementById('name').value||'AVENIR';let colors=document.getElementById('color').value.split(',');let style=document.getElementById('style').value;let out=document.getElementById('result');out.innerHTML='';for(let i=0;i<4;i++){let bg=i%2==0?colors[0]:colors[1];let fg=i%2==0?'white':colors[0];out.innerHTML+=`<div class="logo" style="background:${bg};color:${fg}">${name[0]}<span style="font-size:16px">${name}</span><span style="font-size:11px;font-weight:400">${style}</span></div>`;}document.getElementById('pay').style.display='block';}</script>
-</body></html>
+<div class="card">
+<h1 id="t-title">AVENIR Logo Maker</h1>
+<p class="sub" id="t-sub">ولّد شعار احترافي بثواني</p>
+<label id="l-name">اسم العلامة</label>
+<input id="brand" value="AVENIR" placeholder="AVENIR">
+<label id="l-style">ستايل الشعار</label>
+<select id="style"><option value="modern">عصري</option><option value="luxury">فاخر</option><option value="minimal">بسيط</option><option value="bold">جريء</option></select>
+<label id="l-color">لون الشعار</label>
+<select id="color"><option value="#2563eb,#facc15">أزرق + ذهبي</option><option value="#111827,#facc15">أسود + ذهبي</option><option value="#7c3aed,#f472b6">بنفسجي + وردي</option><option value="#059669,#a3e635">أخضر</option></select>
+<button class="btn" onclick="gen()" id="t-btn">ولّد 4 شعارات ✨</button>
+<div class="grid" id="out"></div>
+<p style="text-align:center;color:#94a3b8;font-size:13px" id="t-foot">صُنع بحب - AVENIR © 2026</p>
+</div>
+<script>
+const T={
+ar:{title:"AVENIR Logo Maker",sub:"ولّد شعار احترافي بثواني",name:"اسم العلامة",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl"},
+fr:{title:"AVENIR Logo Maker",sub:"Générez un logo pro en quelques secondes",name:"Nom de la marque",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr"},
+en:{title:"AVENIR Logo Maker",sub:"Generate a pro logo in seconds",name:"Brand Name",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",foot:"Made with love - AVENIR © 2026",dir:"ltr"}
+};
+function setLang(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;document.getElementById("t-title").innerText=t.title;document.getElementById("t-sub").innerText=t.sub;document.getElementById("l-name").innerText=t.name;document.getElementById("l-style").innerText=t.style;document.getElementById("l-color").innerText=t.color;document.getElementById("t-btn").innerText=t.btn;document.getElementById("t-foot").innerText=t.foot;document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+l).classList.add("active");}
+function gen(){const name=document.getElementById("brand").value||"AVENIR";const col=document.getElementById("color").value.split(",");const st=document.getElementById("style").value;const out=document.getElementById("out");out.innerHTML="";const fonts=["Arial Black","Georgia","Impact","Verdana"];for(let i=0;i<4;i++){const bg=i%2==0?col[0]:"#ffffff";const fg=i%2==0?"#ffffff":col[0];out.innerHTML+=`<div class="logoBox" style="background:${bg};color:${fg};border:2px solid ${col[1]}"><b style="font-family:${fonts[i]}">${name}</b><span style="color:${col[1]}">${st} • AVENIR</span></div>`;}}
+gen();
+</script>
+</body>
+</html>
