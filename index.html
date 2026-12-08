@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVENIR Logo Maker</title>
+<style>body{font-family:Arial;background:#0f172a;color:#fff;text-align:center;padding:20px}.box{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:500px;margin:auto}input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}button{background:#f59e0b;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:18px;cursor:pointer;width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.logo{height:160px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:900;font-size:28px}.pay{display:none;margin-top:15px;background:#ecfdf5;color:#065f46;padding:12px;border-radius:12px}</style>
+</head>
+<body><h1>🎨 AVENIR Logo Maker</h1><p>ولد شعار احترافي بثواني</p>
+<div class="box">
+<input id="name" placeholder="اسم شركتك" value="AVENIR">
+<select id="color"><option value="#0ea5e9,#f59e0b">ازرق + ذهبي</option><option value="#111827,#f59e0b">اسود + ذهبي</option><option value="#7c3aed,#ec4899">بنفسجي + وردي</option><option value="#059669,#10b981">اخضر</option></select>
+<select id="style"><option value="minimal">بسيط</option><option value="bold">قوي</option><option value="luxury">فخم</option></select>
+<button onclick="generate()">ولد 4 شعارات ✨</button>
+<div class="grid" id="result"></div>
+<div class="pay" id="pay">✅ عجبك لوغو؟<br><br><button onclick="alert('هون منحط رابط الدفع')">تحميل بجودة عالية - 9$ 💰</button></div>
+</div>
+<script>function generate(){let name=document.getElementById('name').value||'AVENIR';let colors=document.getElementById('color').value.split(',');let style=document.getElementById('style').value;let out=document.getElementById('result');out.innerHTML='';for(let i=0;i<4;i++){let bg=i%2==0?colors[0]:colors[1];let fg=i%2==0?'white':colors[0];out.innerHTML+=`<div class="logo" style="background:${bg};color:${fg}">${name[0]}<span style="font-size:16px">${name}</span><span style="font-size:11px;font-weight:400">${style}</span></div>`;}document.getElementById('pay').style.display='block';}</script>
+</body></html>
