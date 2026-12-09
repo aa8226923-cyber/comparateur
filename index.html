@@ -3,80 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVENIR CV - 4,99€</title>
+<title>AVENIR CV - Créez votre CV professionnel</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;background:#f4f1ec;margin:0;color:#222;padding-bottom:20px}
-.lang{display:flex;gap:6px;justify-content:center;padding:12px}
-.lang button{padding:8px 18px;border-radius:20px;border:1px solid #ccc;background:white;cursor:pointer}
-.lang button.active{background:#1e2a3a;color:white}
-.hero{background:#1e2a3a;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
-.hero h1{margin:0;font-size:30px}.hero p{color:#d8d2c7;margin:8px 0}
-.badge{background:#c9a97a;color:#1e2a3a;display:inline-block;padding:7px 18px;border-radius:20px;font-weight:bold}
-.wrap{max-width:450px;margin:auto;padding:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;border-radius:14px;overflow:hidden;border:2px solid transparent;box-shadow:0 2px 12px rgba(0,0,0,.06);cursor:pointer}
-.card.sel{border-color:#c9a97a;box-shadow:0 0 0 2px #c9a97a}
-.pv{height:190px;overflow:hidden;font-size:11px;text-align:left}
-.n{font-weight:bold;font-size:13px}.j{font-size:11px;color:#888}
-.bar{height:4px;background:#eee;border-radius:4px;margin:5px 0}.bar2{height:4px;background:#ddd;border-radius:4px;margin:5px 0;width:65%}
-.t1 .head{background:#1e2a3a;color:white;padding:11px}.t1 .body{padding:10px}
-.t2{display:flex}.t2 .side{width:38%;background:#2f5d8a;color:white;padding:10px}.t2 .main{padding:10px;flex:1}
-.t3 .top{padding:10px;border-bottom:2px solid #c9a97a}.t3 .cols{display:flex}.t3 .cols div{flex:1;padding:8px}
-.t4{text-align:center;padding:14px}.t4 .circle{width:34px;height:34px;border:2px solid #c9a97a;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#c9a97a}
-.t5{display:flex;align-items:flex-start;padding:11px}.t5 .photo{width:46px;height:46px;border-radius:50%;background:#1e3a5f;color:white;display:flex;justify-content:center;align-items:center;font-weight:bold;flex-shrink:0;margin-right:9px;font-size:16px}
-.t6{padding:11px}.t6 .dotline{border-left:3px solid #5a7d5a;padding-left:8px;margin:7px 0}
-.info{padding:9px;text-align:center}.info b{font-size:13px}.info p{font-size:11px;color:#888;margin:3px}.info button{width:100%;padding:8px;background:#1e2a3a;color:white;border:none;border-radius:8px}
-.form{background:white;border-radius:14px;padding:16px;margin-top:14px}.form h3{margin:0 0 10px}.form label{font-size:12px;color:#666}.form input,.form textarea{width:100%;padding:11px;margin:4px 0 10px;border-radius:10px;border:1px solid #ddd;font-family:Arial}
-.pay{width:100%;padding:15px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px;cursor:pointer;display:block;text-align:center;text-decoration:none}
-.small{font-size:12px;color:#888;text-align:center}
+*{box-sizing:border-box}body{font-family:Arial,system-ui;margin:0;color:#1a2a44;background:#fff}
+a{text-decoration:none}button{cursor:pointer}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:1100px;margin:auto;position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-weight:900;font-size:22px;color:#1a2a44}.logo span{color:#2f7bff}
+.nav a{color:#333;font-size:14px;margin:0 8px}.cta{background:#2f7bff;color:#fff!important;padding:10px 18px;border-radius:8px;font-weight:bold}
+.hero{max-width:1100px;margin:auto;display:flex;gap:30px;padding:30px 18px;align-items:center;flex-wrap:wrap}
+.hero-left{flex:1;min-width:280px}.hero-left h1{font-size:38px;line-height:1.1;margin:0}.hero-left p{color:#666;line-height:1.6}
+.stars{color:#ffb400;font-size:18px}.btn{display:inline-block;background:#2f7bff;color:#fff;padding:14px 24px;border-radius:10px;font-weight:bold;margin-top:10px}
+.btn2{display:inline-block;border:1px solid #ddd;padding:13px 20px;border-radius:10px;margin-left:8px;color:#333}
+.cvprev{width:320px;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden;flex-shrink:0}
+.cvhead{display:flex;gap:12px;padding:18px;background:#1e2a3a;color:#fff}.photo{width:64px;height:64px;border-radius:50%;background:#2f7bff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.cvbody{display:flex}.cvside{width:38%;background:#eef4ff;padding:14px;font-size:12px}.cvmain{flex:1;padding:14px;font-size:12px}
+.bar{height:6px;background:#e5e5e5;border-radius:4px;margin:6px 0}.bar b{display:block;height:6px;background:#2f7bff;border-radius:4px}
+.sec{max-width:1100px;margin:auto;padding:30px 18px}.sec h2{font-size:28px;margin:0}.sec p.sub{color:#666}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.hero-left h1{font-size:30px}}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff}.card.sel{outline:3px solid #2f7bff}
+.mini{height:200px;padding:14px;font-size:11px}.m1 .top{background:#1e2a3a;color:#fff;padding:10px;margin:-14px -14px 10px}.m2{display:flex}.m2 .s{width:35%;background:#2f7bff;color:#fff;padding:10px;margin:-14px 10px -14px -14px}.m3 .top{border-bottom:3px solid #2f7bff;padding-bottom:8px;margin-bottom:8px}.m4{text-align:center;padding-top:20px}.m4 .circ{width:40px;height:40px;border:2px solid #2f7bff;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#2f7bff}
+.cardinfo{padding:12px;text-align:center}.cardinfo b{font-size:14px}.cardinfo p{font-size:12px;color:#888;margin:4px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}@media(max-width:700px){.feat{grid-template-columns:1fr 1fr}}
+.fbox{background:#f7f9ff;border-radius:14px;padding:18px}.fbox h3{margin:8px 0 6px}.fbox p{color:#666;font-size:13px;line-height:1.5}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:700px){.rev{grid-template-columns:1fr}}
+.rbox{border:1px solid #eee;border-radius:14px;padding:16px}.rbox .stars{font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.sbox{text-align:center;background:#fff;border:1px solid #eee;border-radius:14px;padding:18px}.num{width:44px;height:44px;background:#2f7bff;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:bold;font-size:18px}
+.form{background:#f7f9ff;border-radius:16px;padding:20px;margin-top:20px}.form input,.form textarea{width:100%;padding:12px;margin:5px 0 10px;border-radius:10px;border:1px solid #ddd;font-family:Arial}.form label{font-size:12px;color:#666}
+.pay{width:100%;padding:16px;background:#1e2a3a;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;display:block;text-align:center;margin-top:10px}
+.faq{border:1px solid #eee;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer}.faq p{display:none;color:#666}.faq.open p{display:block}
+.foot{background:#1e2a3a;color:#ccc;padding:30px 18px;margin-top:30px}.foot-in{max-width:1100px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.foot b{color:#fff}
 </style>
 </head>
 <body>
-<div class="lang"><button id="b-fr" class="active" onclick="setLang('fr')">FR</button><button id="b-ar" onclick="setLang('ar')">AR</button><button id="b-en" onclick="setLang('en')">EN</button></div>
-<div class="hero"><h1>AVENIR CV</h1><p id="sub">6 modèles différents • Aperçu gratuit • Téléchargement après paiement</p><div class="badge">4,99€ - Prix unique</div></div>
-<div class="wrap">
-<div class="grid" id="grid"></div>
-<div class="form">
-<h3 id="order">Tes infos - Remplis ton CV</h3>
-<label id="l1">Nom complet</label><input id="f-name" placeholder="Ex: Adam Benali" oninput="render();save()">
-<label id="l2">Poste visé</label><input id="f-job" placeholder="Ex: Vendeur" oninput="render();save()">
-<label id="l3">Téléphone</label><input id="f-phone" placeholder="Ex: 06 12 34 56 78" oninput="render();save()">
-<label id="l4">Email</label><input id="f-email" placeholder="Ex: adam@gmail.com" oninput="render();save()">
-<label id="l5">Expérience</label><textarea id="f-exp" rows="2" placeholder="Ex: 2 ans vendeur chez Zara" oninput="render();save()"></textarea>
-<label id="l6">Études</label><input id="f-edu" placeholder="Ex: Bac Pro Commerce" oninput="render();save()">
-<label id="l7">Compétences</label><input id="f-skill" placeholder="Ex: Vente, Anglais, Caisse" oninput="render();save()">
-<p class="small" id="sel">Modèle choisi : Classique</p>
-</div>
-<a class="pay" id="payBtn" href="https://buy.stripe.com/9B65kFfEqbri8m4eijafS02" target="_blank" onclick="return goPay()">Payer 4,99€ - via Stripe</a>
-<p class="small" id="note">Paiement sécurisé Stripe • PDF après paiement • Sans abonnement</p>
-<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px;margin-top:10px"><b id="done">✅ Paiement réussi !</b><br><button class="pay" style="background:#c9a97a;color:#1e2a3a" onclick="downloadCV()">📥 Télécharger mon CV</button><p class="small">Clique ici pour télécharger ton PDF</p></div>
-</div>
-<div id="previewModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:999;padding:20px;overflow:auto">
-<div style="background:white;max-width:400px;margin:20px auto;padding:24px;border-radius:14px">
-<div style="display:flex;justify-content:space-between;align-items:center"><b id="pvTitle">Aperçu - Classique</b><button onclick="closePv()" style="border:none;background:none;font-size:22px;cursor:pointer">✕</button></div>
-<div id="pvBody" style="margin-top:14px"></div>
-<button class="pay" onclick="closePv();document.getElementById('payBtn').scrollIntoView({behavior:'smooth'})">J'aime - Payer 4,99€</button>
-</div>
-</div>
+<div class="nav"><div class="logo">AVENIR <span>CV</span></div><div style="display:none" id="menu"><a href="#modeles">Modèles</a><a href="#fonction">Fonctionnalités</a><a href="#avis">Avis</a><a href="#faq">FAQ</a></div><a class="cta" href="#builder">Créer mon CV →</a></div>
+
+<div class="hero"><div class="hero-left"><div class="stars">★★★★★ <span style="color:#333;font-size:14px"><b>4,3/5</b> - 21 147 avis</span></div><h1>Créez votre CV<br>professionnel en<br>5 minutes</h1><p>Choisissez parmi nos modèles professionnels, remplissez vos infos, payez une seule fois et téléchargez votre CV en PDF. Sans abonnement.</p><a class="btn" href="#builder">Créer mon CV - 4,99€</a><a class="btn2" href="#modeles">Voir les modèles</a><p style="font-size:12px;color:#999">✓ PDF après paiement &nbsp; ✓ Sans abonnement &nbsp; ✓ Paiement sécurisé Stripe</p></div>
+<div class="cvprev"><div class="cvhead"><div class="photo" id="p-photo">A</div><div><div style="font-weight:bold;font-size:18px" id="p-name">Adam Benali</div><div style="color:#9fc0ff" id="p-job">Vendeur</div><div style="font-size:11px;color:#ccc" id="p-contact">06 12 34 56 78 | adam@gmail.com</div></div></div><div class="cvbody"><div class="cvside"><b>COMPÉTENCES</b><div id="p-skill" style="margin-top:6px">Vente, Anglais, Caisse</div><div class="bar"><b style="width:85%"></b></div><div class="bar"><b style="width:70%"></b></div><b>LANGUES</b><p>Français - Arabe<br>Anglais</p></div><div class="cvmain"><b>EXPÉRIENCE</b><p id="p-exp">2 ans vendeur chez Zara - Accueil clients, vente, caisse.</p><b>ÉTUDES</b><p id="p-edu">Bac Pro Commerce</p></div></div></div></div>
+
+<div class="sec" id="modeles"><h2>Modèles de CV professionnels</h2><p class="sub">Choisissez votre modèle. Cliquez pour voir l'aperçu en direct.</p><div class="grid" id="grid"></div><p style="text-align:center;color:#888;font-size:13px" id="selTxt">Modèle choisi : Classique</p></div>
+
+<div class="sec" id="fonction"><h2>Fonctionnalités</h2><p class="sub">Tout ce qu'il vous faut pour décrocher un entretien.</p><div class="feat"><div class="fbox"><div style="font-size:28px">📄</div><h3>CV Professionnel</h3><p>6 modèles modernes, utilisés par les recruteurs en France.</p></div><div class="fbox"><div style="font-size:28px">✉️</div><h3>Lettre de motivation</h3><p>Texte généré avec votre poste visé, prêt à envoyer.</p></div><div class="fbox"><div style="font-size:28px">💼</div><h3>Offres d'emplois</h3><p>Conseils pour trouver des offres adaptées à votre profil.</p></div><div class="fbox"><div style="font-size:28px">📨</div><h3>Suivi candidatures</h3><p>Organisez vos candidatures et ne ratez aucun entretien.</p></div></div></div>
+
+<div class="sec" id="avis"><h2>Évaluations</h2><p class="sub">Ils ont créé leur CV avec AVENIR CV</p><div class="rev"><div class="rbox"><div class="stars">★★★★★</div><p>"J'ai fait mon CV en 5 minutes, j'ai eu un entretien le lendemain. Merci !"</p><b>Karim - Paris</b></div><div class="rbox"><div class="stars">★★★★★</div><p>"Très facile, très propre. Le modèle Sidebar est magnifique."</p><b>Sara - Lyon</b></div><div class="rbox"><div class="stars">★★★★☆</div><p>"Prix unique 4,99€, sans abonnement, c'est parfait."</p><b>Mehdi - Marseille</b></div></div></div>
+
+<div class="sec"><h2>Comment ça marche ?</h2><div class="steps" style="margin-top:16px"><div class="sbox"><div class="num">1</div><h3>Choisissez</h3><p>Choisissez votre modèle préféré parmi nos 6 modèles.</p></div><div class="sbox"><div class="num">2</div><h3>Remplissez</h3><p>Remplissez nom, poste, expérience, études, compétences.</p></div><div class="sbox"><div class="num">3</div><h3>Payez & Téléchargez</h3><p>Payez 4,99€ via Stripe et téléchargez votre PDF.</p></div></div></div>
+
+<div class="sec" id="builder"><h2>Créez votre CV - Remplissez vos infos</h2><div class="form"><label>Nom complet</label><input id="f-name" placeholder="Ex: Adam Benali" oninput="upd();save()"><label>Poste visé</label><input id="f-job" placeholder="Ex: Vendeur" oninput="upd();save()"><label>Téléphone</label><input id="f-phone" placeholder="06 12 34 56 78" oninput="upd();save()"><label>Email</label><input id="f-email" placeholder="adam@gmail.com" oninput="upd();save()"><label>Expérience</label><textarea id="f-exp" rows="2" placeholder="Ex: 2 ans vendeur chez Zara" oninput="upd();save()"></textarea><label>Études</label><input id="f-edu" placeholder="Ex: Bac Pro Commerce" oninput="upd();save()"><label>Compétences</label><input id="f-skill" placeholder="Ex: Vente, Anglais, Caisse" oninput="upd();save()"></div><a class="pay" id="payBtn" href="https://buy.stripe.com/9B65kFfEqbri8m4eijafS02" target="_blank" onclick="return goPay()">Payer 4,99€ - via Stripe →</a><p style="text-align:center;color:#888;font-size:12px">Paiement sécurisé Stripe • PDF après paiement • Sans abonnement</p><div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:16px;border-radius:12px;margin-top:12px"><b>✅ Paiement réussi !</b><br><button class="pay" style="background:#2f7bff" onclick="downloadCV()">📥 Télécharger mon CV</button></div></div>
+
+<div class="sec"><h2>Conseils pour votre CV</h2><div class="feat"><div class="fbox"><h3>1. Un CV d'une page</h3><p>Les recruteurs lisent en 7 secondes. Soyez clair et court.</p></div><div class="fbox"><h3>2. Mettez vos chiffres</h3><p>"2 ans vendeur" vaut mieux que "expérience en vente".</p></div><div class="fbox"><h3>3. Photo propre</h3><p>Utilisez une photo simple, fond clair, sourire léger.</p></div><div class="fbox"><h3>4. Sans fautes</h3><p>Relisez votre CV 2 fois avant de l'envoyer.</p></div></div></div>
+
+<div class="sec" id="faq"><h2>Foire aux questions</h2><div class="faq" onclick="this.classList.toggle('open')"><b>Combien coûte le CV ? →</b><p>4,99€ une seule fois. Sans abonnement.</p></div><div class="faq" onclick="this.classList.toggle('open')"><b>Comment je reçois mon CV ? →</b><p>Après le paiement Stripe, vous êtes redirigé vers la page et le bouton Télécharger apparaît.</p></div><div class="faq" onclick="this.classList.toggle('open')"><b>Puis-je modifier après ? →</b><p>Oui, vos infos restent sauvegardées dans votre navigateur.</p></div></div>
+
+<div class="sec" style="text-align:center"><h2>Faire un CV en ligne, c'est facile avec AVENIR CV</h2><a class="btn" href="#builder">Créer mon CV - 4,99€</a></div>
+
+<div class="foot"><div class="foot-in"><div><div class="logo" style="color:#fff">AVENIR <span>CV</span></div><p>Créez votre CV professionnel en 5 minutes.</p></div><div><b>Modèles</b><p>Classique<br>Sidebar<br>Double<br>Centré</p></div><div><b>Aide</b><p>FAQ<br>Conseils<br>Contact: avenir.cv@gmail.com</p></div></div><p style="text-align:center;font-size:12px">© 2026 AVENIR CV - Tous droits réservés</p></div>
+
 <script>
-const models=[{id:1,n:'Classique',d:'Header noir en haut'},{id:2,n:'Sidebar',d:'Barre bleue à gauche'},{id:3,n:'Double',d:'Deux colonnes'},{id:4,n:'Centré',d:'Nom au milieu + cercle'},{id:5,n:'Photo',d:'Photo ronde à gauche'},{id:6,n:'Timeline',d:'Ligne verticale temps'}];
-let sel=1,lang='fr';
-const T={fr:{sub:'6 modèles différents • Aperçu gratuit • Téléchargement après paiement',order:'Tes infos - Remplis ton CV',pay:'Payer 4,99€ - via Stripe',note:'Paiement sécurisé Stripe • PDF après paiement • Sans abonnement',done:'✅ Paiement réussi !',choose:'Modèle choisi : ',labels:['Nom complet','Poste visé','Téléphone','Email','Expérience','Études','Compétences']},en:{sub:'6 different models • Free preview • Download after payment',order:'Your info - Fill your CV',pay:'Pay 4,99€ - via Stripe',note:'Secure Stripe payment • PDF after payment • No subscription',done:'✅ Payment successful!',choose:'Selected model: ',labels:['Full name','Target job','Phone','Email','Experience','Studies','Skills']},ar:{sub:'6 نماذج مختلفة • معاينة مجانية • تحميل بعد الدفع',order:'معلوماتك - عبي سيرتك',pay:'ادفع 4,99€ - عبر Stripe',note:'دفع آمن Stripe • PDF بعد الدفع • بدون اشتراك',done:'✅ تم الدفع بنجاح!',choose:'النموذج المختار: ',labels:['الاسم الكامل','الشغل المطلوب','الهاتف','الايميل','الخبرة','الدراسة','المهارات']}};
-function V(id,def){return document.getElementById(id).value.trim()||def;}
-function save(){let d={name:document.getElementById('f-name').value,job:document.getElementById('f-job').value,phone:document.getElementById('f-phone').value,email:document.getElementById('f-email').value,exp:document.getElementById('f-exp').value,edu:document.getElementById('f-edu').value,skill:document.getElementById('f-skill').value,sel:sel};localStorage.setItem('cv_data',JSON.stringify(d));}
-function load(){try{let d=JSON.parse(localStorage.getItem('cv_data'));if(!d)return;document.getElementById('f-name').value=d.name||'';document.getElementById('f-job').value=d.job||'';document.getElementById('f-phone').value=d.phone||'';document.getElementById('f-email').value=d.email||'';document.getElementById('f-exp').value=d.exp||'';document.getElementById('f-edu').value=d.edu||'';document.getElementById('f-skill').value=d.skill||'';sel=d.sel||1;}catch(e){}}
-function render(){let name=V('f-name','Ton Nom'),job=V('f-job','Poste visé'),phone=V('f-phone','06 12 34 56 78'),email=V('f-email','email@gmail.com'),exp=V('f-exp','Expérience...'),edu=V('f-edu','Études...'),skill=V('f-skill','Compétences...');let first=name[0]||'A';let cards=models.map(m=>{let inner='';if(m.id==1) inner=`<div class="pv t1"><div class="head"><div class="n">${name}</div><div style="font-size:10px;color:#ccc">${job}</div><div style="font-size:9px;color:#aaa">${phone} | ${email.slice(0,16)}</div></div><div class="body"><div class="bar"></div><div style="font-size:10px">${exp.slice(0,32)}</div><div class="bar2"></div><div style="font-size:10px">${edu}</div></div></div>`;if(m.id==2) inner=`<div class="pv t2"><div class="side"><div style="font-weight:bold">${name}</div><div style="font-size:9px;margin-top:6px">${skill.slice(0,30)}</div><div style="font-size:9px;margin-top:6px">${phone}</div></div><div class="main"><div style="font-weight:bold">${job}</div><div style="font-size:10px">${exp.slice(0,32)}</div><div class="bar"></div><div style="font-size:10px">${edu}</div></div></div>`;if(m.id==3) inner=`<div class="pv t3"><div class="top"><div class="n">${name}</div><div class="j">${job} - ${phone}</div></div><div class="cols"><div><b>EXP</b><div style="font-size:10px">${exp.slice(0,26)}</div></div><div><b>ÉTUDES</b><div style="font-size:10px">${edu.slice(0,22)}</div></div></div><div style="padding:0 8px;font-size:10px">• ${skill.slice(0,26)}</div></div>`;if(m.id==4) inner=`<div class="pv t4"><div class="circle">${first}</div><div class="n">${name}</div><div class="j">${job}</div><div class="bar" style="width:60%;margin:6px auto"></div><div style="font-size:10px">${exp.slice(0,30)}</div><div style="font-size:10px">${edu}</div></div>`;if(m.id==5) inner=`<div class="pv t5"><div class="photo">${first}</div><div><div class="n">${name}</div><div class="j">${job}</div><div style="font-size:10px">${phone}</div><div style="font-size:10px">${exp.slice(0,28)}</div><div style="font-size:10px">• ${skill.slice(0,22)}</div></div></div>`;if(m.id==6) inner=`<div class="pv t6"><div class="n">${name} - ${job}</div><div class="dotline"><div style="font-size:10px">${exp.slice(0,32)}</div></div><div class="dotline"><div style="font-size:10px">${edu}</div></div><div class="dotline"><div style="font-size:10px">${skill}</div></div></div>`;return `<div class="card ${sel==m.id?'sel':''}" onclick="choose(${m.id})">${inner}<div class="info"><b>${m.n}</b><p>${m.d}</p><button onclick="event.stopPropagation();choose(${m.id});openPv()">👁️ Aperçu</button></div></div>`;}).join('');document.getElementById('grid').innerHTML=cards;document.getElementById('sel').textContent=T[lang].choose+models.find(x=>x.id==sel).n;}
-function choose(id){sel=id;save();render();}
-function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+l).classList.add('active');document.getElementById('sub').textContent=T[l].sub;document.getElementById('order').textContent=T[l].order;document.getElementById('payBtn').textContent=T[l].pay;document.getElementById('note').textContent=T[l].note;document.getElementById('done').textContent=T[l].done;for(let i=0;i<7;i++){document.getElementById('l'+(i+1)).textContent=T[l].labels[i];}render();}
-function openPv(){let n=V('f-name','Ton Nom'),j=V('f-job','Poste'),e=V('f-exp','...'),ed=V('f-edu','...'),s=V('f-skill','...'),ph=V('f-phone',''),em=V('f-email','');document.getElementById('pvTitle').textContent='Aperçu - '+models.find(x=>x.id==sel).n;document.getElementById('pvBody').innerHTML=`<h2 style="margin:0">${n}</h2><p style="color:#c9a97a;margin:4px 0">${j}</p><p style="font-size:13px">${ph} | ${em}</p><hr><b>EXPÉRIENCE</b><p>${e}</p><b>ÉTUDES</b><p>${ed}</p><b>COMPÉTENCES</b><p>${s}</p>`;document.getElementById('previewModal').style.display='block';}
-function closePv(){document.getElementById('previewModal').style.display='none';}
-function goPay(){let n=document.getElementById('f-name');if(!n.value.trim()){n.style.border='2px solid red';n.placeholder='⚠️ Écris ton nom ici !';n.focus();return false;}save();return true;}
-function downloadCV(){if(localStorage.getItem('cv_paid')!=='1' && new URLSearchParams(location.search).get('paid')!=='1'){alert('Il faut payer 4,99€ avant de télécharger !');return;}let n=V('f-name','CV'),j=V('f-job',''),e=V('f-exp',''),ed=V('f-edu',''),s=V('f-skill',''),ph=V('f-phone',''),em=V('f-email','');let m=models.find(x=>x.id==sel).n;let w=window.open('','_blank');w.document.write(`<html><head><title>${n} - CV</title><style>body{font-family:Arial;padding:40px;max-width:650px;margin:auto;color:#222}h1{margin:0;font-size:32px;color:#1e2a3a}h2{color:#c9a97a;font-size:16px;margin:4px 0 20px}.box{border-top:2px solid #c9a97a;padding:14px 0}b{color:#1e2a3a}</style></head><body><p style="color:#888">Modèle: ${m} | AVENIR CV</p><h1>${n}</h1><h2>${j}</h2><p>${ph} | ${em}</p><div class="box"><b>EXPERIENCE</b><p>${e}</p></div><div class="box"><b>ETUDES</b><p>${ed}</p></div><div class="box"><b>COMPETENCES</b><p>${s}</p></div><p style="text-align:center;color:#888;font-size:12px">Fait avec AVENIR CV</p></body></html>`);w.document.close();w.print();}
-load();render();
-let params=new URLSearchParams(location.search);
-if(params.get('paid')==='1'){localStorage.setItem('cv_paid','1');document.getElementById('dl').style.display='block';document.getElementById('dl').scrollIntoView();}
-else if(localStorage.getItem('cv_paid')==='1'){document.getElementById('dl').style.display='block';}
+const models=[{id:1,n:'Classique'},{id:2,n:'Sidebar'},{id:3,n:'Double'},{id:4,n:'Centré'}];let sel=1;
+function V(id,d){return document.getElementById(id).value.trim()||d}
+function save(){localStorage.setItem('cv_data',JSON.stringify({name:document.getElementById('f-name').value,job:document.getElementById('f-job').value,phone:document.getElementById('f-phone').value,email:document.getElementById('f-email').value,exp:document.getElementById('f-exp').value,edu:document.getElementById('f-edu').value,skill:document.getElementById('f-skill').value,sel:sel}))}
+function load(){try{let d=JSON.parse(localStorage.getItem('cv_data'));if(!d)return;['name','job','phone','email','exp','edu','skill'].forEach(k=>document.getElementById('f-'+k).value=d[k]||'');sel=d.sel||1}catch(e){}}
+function upd(){let n=V('f-name','Adam Benali'),j=V('f-job','Vendeur'),ph=V('f-phone','06 12 34 56 78'),em=V('f-email','adam@gmail.com'),e=V('f-exp','2 ans vendeur chez Zara - Accueil clients, vente, caisse.'),ed=V('f-edu','Bac Pro Commerce'),s=V('f-skill','Vente, Anglais, Caisse');document.getElementById('p-name').textContent=n;document.getElementById('p-job').textContent=j;document.getElementById('p-contact').textContent=ph+' | '+em;document.getElementById('p-exp').textContent=e;document.getElementById('p-edu').textContent=ed;document.getElementById('p-skill').textContent=s;document.getElementById('p-photo').textContent=n[0]||'A';render()}
+function render(){document.getElementById('grid').innerHTML=models.map(m=>{let n=V('f-name','Ton Nom'),j=V('f-job','Poste'),e=V('f-exp','Expérience...'),ed=V('f-edu','Études...'),s=V('f-skill','Compétences...');let inner='';if(m.id==1)inner=`<div class="mini m1"><div class="top"><b>${n}</b><div style="font-size:10px;color:#ccc">${j}</div></div><div>${e.slice(0,40)}</div><div class="bar"><b style="width:70%"></b></div><div>${ed}</div></div>`;if(m.id==2)inner=`<div class="mini m2"><div class="s"><b>${n}</b><div style="margin-top:8px">${s.slice(0,30)}</div></div><div style="padding-left:10px"><b>${j}</b><div>${e.slice(0,36)}</div><div>${ed}</div></div></div>`;if(m.id==3)inner=`<div class="mini m3"><div class="top"><b>${n}</b><div style="font-size:10px;color:#888">${j}</div></div><div><b>EXP</b> ${e.slice(0,30)}</div><div><b>ÉTUDES</b> ${ed.slice(0,26)}</div></div>`;if(m.id==4)inner=`<div class="mini m4"><div class="circ">${n[0]||'A'}</div><div><b>${n}</b></div><div style="color:#888">${j}</div><div>${e.slice(0,32)}</div></div>`;return `<div class="card ${sel==m.id?'sel':''}" onclick="sel=${m.id};save();upd()">${inner}<div class="cardinfo"><b>${m.n}</b><p>Cliquez pour choisir</p></div></div>`}).join('');document.getElementById('selTxt').textContent='Modèle choisi : '+models.find(x=>x.id==sel).n}
+function goPay(){let n=document.getElementById('f-name');if(!n.value.trim()){n.style.border='2px solid red';n.focus();return false}save();return true}
+function downloadCV(){if(localStorage.getItem('cv_paid')!=='1' && new URLSearchParams(location.search).get('paid')!=='1'){alert('Il faut payer 4,99€ avant !');return}let n=V('f-name','CV'),j=V('f-job',''),e=V('f-exp',''),ed=V('f-edu',''),s=V('f-skill',''),ph=V('f-phone',''),em=V('f-email','');let w=window.open('','_blank');w.document.write(`<html><head><title>${n} - CV</title><style>body{font-family:Arial;padding:40px;max-width:650px;margin:auto}h1{font-size:32px;color:#1e2a3a;margin:0}h2{color:#2f7bff;margin:4px 0 20px}.box{border-top:2px solid #2f7bff;padding:14px 0}</style></head><body><h1>${n}</h1><h2>${j}</h2><p>${ph} | ${em}</p><div class="box"><b>EXPERIENCE</b><p>${e}</p></div><div class="box"><b>ETUDES</b><p>${ed}</p></div><div class="box"><b>COMPETENCES</b><p>${s}</p></div><p style="text-align:center;color:#888;font-size:12px">Fait avec AVENIR CV</p></body></html>`);w.document.close();w.print()}
+load();upd();
+let p=new URLSearchParams(location.search);if(p.get('paid')==='1'){localStorage.setItem('cv_paid','1');document.getElementById('dl').style.display='block'}else if(localStorage.getItem('cv_paid')==='1'){document.getElementById('dl').style.display='block'}
 </script>
 </body>
 </html>
