@@ -3,77 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVENIR Logo Maker</title>
+<title>AVENIR CV - 4,99€</title>
 <style>
-body{font-family:Arial;background:#eef2f7;text-align:center;padding:15px}
-.box{background:#eef2f7;padding:10px;max-width:430px;margin:auto}
-.lang{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
-.lang button{width:auto;padding:7px 14px;background:white;color:black;border:1px solid #ccc;font-size:13px;border-radius:20px}
-.lang button.active{background:black;color:white}
-input{width:90%;padding:12px;font-size:20px;text-align:center;border-radius:10px;border:1px solid #ccc;text-transform:uppercase}
-button{width:95%;padding:12px;margin-top:10px;background:#111;color:white;border:none;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.card{background:white;border-radius:12px;height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}
-.card span{font-size:11px;margin-top:8px;color:#333}
-.puzzle{font-size:54px;font-weight:900}
-.puzzle b:first-child{color:#5b9bd5}
-.puzzle b:last-child{color:#4db6ac}
-.diamond{width:85px;height:85px;border:2px solid #c9a227;transform:rotate(45deg);display:flex;justify-content:center;align-items:center;flex-shrink:0}
-.diamond-inner{transform:rotate(-45deg);font-size:26px;color:#b9972f;font-family:Georgia;line-height:1.1}
-.ocean{font-size:52px;font-weight:900;color:#0a6fc2;line-height:1}
-.waves{font-size:20px;color:#0a6fc2;line-height:0.5}
-.retro{width:100px;height:100px;background:#f5b301;border:3px solid #1a2a6c;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#1a2a6c;flex-shrink:0}
-.retro .l{font-size:30px;font-weight:900}
-.retro .r{font-size:8px;background:#1a2a6c;color:#f5b301;padding:2px 8px;border-radius:10px;margin-top:2px}
-.pay{background:#6a00ff}
+*{box-sizing:border-box}
+body{font-family:Arial;background:#f4f1ec;margin:0;padding:0;color:#222}
+.lang{display:flex;gap:6px;justify-content:center;padding:12px;background:#f4f1ec}
+.lang button{padding:7px 16px;border-radius:20px;border:1px solid #ccc;background:white;cursor:pointer}
+.lang button.active{background:#1e2a3a;color:white}
+.hero{background:#1e2a3a;color:white;padding:32px 20px;text-align:center}
+.hero h1{margin:0;font-size:30px;letter-spacing:1px}
+.hero p{color:#d8d2c7;margin:8px 0}
+.badge{background:#c9a97a;color:#1e2a3a;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:bold;font-size:14px;margin-top:8px}
+.wrap{max-width:440px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:2px solid transparent}
+.card.sel{border-color:#c9a97a}
+.preview{height:160px;padding:14px;text-align:left;position:relative}
+.preview .name{font-weight:bold;font-size:14px}
+.preview .line{height:5px;background:#e8e4de;border-radius:5px;margin:6px 0}
+.preview .line2{height:5px;background:#d8d2c7;border-radius:5px;margin:6px 0;width:70%}
+.preview .dot{width:28px;height:28px;border-radius:50%;background:#ddd;margin-bottom:8px}
+.p1 .dot{background:#1e2a3a}.p1 .bar{height:6px;background:#1e2a3a;width:40%;margin-top:8px}
+.p2 .preview{background:#eef2f5}.p2 .dot{background:#2f5d8a}.p2 .bar{height:6px;background:#2f5d8a;width:40%;margin-top:8px}
+.p3 .preview{background:#faf6ef}.p3 .dot{background:#c9a97a}.p3 .bar{height:6px;background:#c9a97a;width:40%;margin-top:8px}
+.p4 .preview{background:#fff}.p4 .dot{border:2px solid #c9a97a;background:white}.p4 .bar{height:6px;background:#c9a97a;width:40%;margin-top:8px}
+.p5 .preview{background:#e8eef2}.p5 .dot{background:#1e3a5f}.p5 .bar{height:6px;background:#1e3a5f;width:40%;margin-top:8px}
+.p6 .preview{background:#eef3ec}.p6 .dot{background:#5a7d5a}.p6 .bar{height:6px;background:#5a7d5a;width:40%;margin-top:8px}
+.info{padding:10px;text-align:center}
+.info b{font-size:14px}
+.info p{font-size:12px;color:#888;margin:4px}
+.info button{width:100%;padding:9px;background:#1e2a3a;color:white;border:none;border-radius:8px}
+.form{background:white;border-radius:14px;padding:18px;margin-top:14px;text-align:left}
+.form input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #ddd}
+.pay{width:100%;padding:14px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px}
+.pay2{background:#c9a97a;color:#1e2a3a}
+.small{font-size:12px;color:#888;text-align:center}
 </style>
 </head>
 <body>
-<div class="box">
 <div class="lang">
 <button id="b-fr" class="active" onclick="setLang('fr')">FR</button>
 <button id="b-ar" onclick="setLang('ar')">AR</button>
 <button id="b-en" onclick="setLang('en')">EN</button>
 </div>
-<h2 id="title">Choose your AM logo</h2>
-<input id="name" value="AM" maxlength="2" oninput="update()">
-<button onclick="update()" id="gen">Generate 4 logos</button>
-<div class="grid">
-<div class="card"><div class="puzzle"><b id="p1">A</b><b id="p2">M</b></div><span>Puzzle</span></div>
-<div class="card"><div class="diamond"><div class="diamond-inner" id="lux">A<br>M</div></div><span>Luxury</span></div>
-<div class="card"><div><div class="ocean" id="oc">AM</div><div class="waves">≈≈≈</div></div><span>Ocean</span></div>
-<div class="card"><div class="retro"><div class="l" id="re">AM</div><div class="r">RETRO</div></div><span>Retro</span></div>
+<div class="hero">
+<h1>AVENIR CV</h1>
+<p id="sub">6 modèles élégants • Aperçu gratuit • Téléchargement après paiement</p>
+<div class="badge">4,99€ - Prix unique</div>
 </div>
-<button class="pay" id="pay">Payer par carte - 9,90€</button>
-<p style="font-size:11px" id="note">One-time purchase • Instant download</p>
+<div class="wrap">
+<div class="grid" id="grid"></div>
+<div class="form">
+<h3 id="order">Commander</h3>
+<p class="small" id="sel">Modèle choisi : Classique</p>
+<input id="name" placeholder="Ton nom complet">
+<input id="job" placeholder="Poste visé - ex: Vendeur">
+</div>
+<button class="pay" id="payBtn" onclick="pay()">Payer 4,99€ - Télécharger</button>
+<p class="small" id="note">Paiement sécurisé • PDF instantané • Sans abonnement</p>
+<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px;margin-top:10px">
+<b id="done">✅ Paiement réussi !</b><br><button class="pay pay2" style="margin-top:10px" onclick="alert('Ici on mettra le lien de téléchargement du PDF')">📥 Télécharger mon CV</button>
+</div>
 </div>
 <script>
+const models=[
+{id:1,n:'Classique',c:'p1',d:'Blanc & Noir - Pour tous'},
+{id:2,n:'Moderne',c:'p2',d:'Bleu doux - Entreprises'},
+{id:3,n:'Minimal',c:'p3',d:'Beige - Simple & propre'},
+{id:4,n:'Elegant',c:'p4',d:'Doré léger - Prestige'},
+{id:5,n:'Pro',c:'p5',d:'Bleu nuit - Cadres'},
+{id:6,n:'Jeune',c:'p6',d:'Vert doux - Débutants'},
+];
+let sel=1;
 let lang='fr';
-const t={
-fr:{title:'Choose your {L} logo',gen:'Generate 4 logos',pay:'Payer par carte - 9,90€',note:'One-time purchase • Instant download'},
-en:{title:'Choose your {L} logo',gen:'Generate 4 logos',pay:'Pay by Card - 9,90€',note:'One-time purchase • Instant download'},
-ar:{title:'اختر شعار {L}',gen:'انشئ 4 شعارات',pay:'ادفع بالبطاقة - 9,90€',note:'دفع مرة واحدة • تحميل فوري'}
+const T={
+fr:{sub:'6 modèles élégants • Aperçu gratuit • Téléchargement après paiement',order:'Commander',pay:'Payer 4,99€ - Télécharger',note:'Paiement sécurisé • PDF instantané • Sans abonnement',done:'✅ Paiement réussi !',choose:'Modèle choisi : '},
+en:{sub:'6 elegant models • Free preview • Download after payment',order:'Order',pay:'Pay 4,99€ - Download',note:'Secure payment • Instant PDF • No subscription',done:'✅ Payment successful!',choose:'Selected model: '},
+ar:{sub:'6 نماذج أنيقة • معاينة مجانية • تحميل بعد الدفع',order:'اطلب',pay:'ادفع 4,99€ - حمّل',note:'دفع آمن • PDF فوري • بدون اشتراك',done:'✅ تم الدفع بنجاح!',choose:'النموذج المختار: '}
 };
-function setLang(l){
-lang=l;
-document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));
-document.getElementById('b-'+l).classList.add('active');
-update();
+function render(){
+document.getElementById('grid').innerHTML=models.map(m=>`
+<div class="card ${m.c} ${sel==m.id?'sel':''}" onclick="choose(${m.id})">
+<div class="preview"><div class="dot"></div><div class="name">Alex Martin</div><div class="line"></div><div class="line2"></div><div class="bar"></div></div>
+<div class="info"><b>${m.n}</b><p>${m.d}</p><button>Aperçu</button></div>
+</div>`).join('');
+document.getElementById('sel').textContent=T[lang].choose+models.find(x=>x.id==sel).n;
 }
-function update(){
-let v=(document.getElementById('name').value.toUpperCase()||'AM').slice(0,2);
-let a=v[0]||'A', b=v[1]||'M';
-document.getElementById('p1').textContent=a;
-document.getElementById('p2').textContent=b;
-document.getElementById('lux').innerHTML=a+'<br>'+b;
-document.getElementById('oc').textContent=v;
-document.getElementById('re').textContent=v;
-document.getElementById('title').textContent=t[lang].title.replace('{L}',v);
-document.getElementById('gen').textContent=t[lang].gen;
-document.getElementById('pay').textContent=t[lang].pay;
-document.getElementById('note').textContent=t[lang].note;
-}
-update();
+function choose(id){sel=id;render();}
+function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+l).classList.add('active');document.getElementById('sub').textContent=T[l].sub;document.getElementById('order').textContent=T[l].order;document.getElementById('payBtn').textContent=T[l].pay;document.getElementById('note').textContent=T[l].note;document.getElementById('done').textContent=T[l].done;render();}
+function pay(){let n=document.getElementById('name').value;if(!n){alert('Écris ton nom d’abord');return;}document.getElementById('dl').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+render();
 </script>
 </body>
 </html>
