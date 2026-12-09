@@ -9,7 +9,7 @@
 body{margin:0;background:#0f172a;color:white;text-align:center;padding:20px}
 .lang button{background:#1e293b;color:white;border:1px solid #334155;padding:8px 16px;border-radius:20px;cursor:pointer;margin:0 4px}
 .lang button.active{background:#facc15;color:black;font-weight:bold}
-.card{background:white;color:#111827;max-width:520px;margin:0 auto;padding:25px;border-radius:20px;text-align:start}
+.card{background:white;color:#111827;max-width:560px;margin:0 auto;padding:25px;border-radius:20px;text-align:start}
 h1{font-size:32px;margin:5px 0}
 p.sub{color:#64748b}
 label{font-weight:bold;display:block;margin-top:15px}
@@ -18,7 +18,7 @@ select{font-size:16px}
 .btn{width:100%;background:#facc15;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px;display:block;text-align:center;text-decoration:none;color:black}
 .btn-pay{background:#635bff;color:white;margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.logoBox{border-radius:16px;height:185px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.logoBox{border-radius:16px;height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .pay-note{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
 .hint{font-size:13px;color:#64748b;margin-top:6px;text-align:center}
 </style>
@@ -33,8 +33,8 @@ select{font-size:16px}
 <h1>AVENIR Logo Maker</h1>
 <p class="sub" id="t-sub">ولّد شعار احترافي بثواني</p>
 <label id="l-name">حرف اللوغو - اكتب حرف او حرفين</label>
-<input id="brand" value="AA" maxlength="2" placeholder="AA">
-<p class="hint" id="t-hint">مثال: اكتب AA او AM او ZM</p>
+<input id="brand" value="AM" maxlength="2" placeholder="AM">
+<p class="hint" id="t-hint">مثال: اكتب AM او AA او ZM</p>
 <label id="l-style">ستايل الشعار</label>
 <select id="style"><option id="o1">عصري</option><option id="o2">فاخر</option><option id="o3">بسيط</option><option id="o4">جريء</option></select>
 <label id="l-color">لون الشعار</label>
@@ -47,18 +47,22 @@ select{font-size:16px}
 </div>
 <script>
 const T={
-ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب AA او AM او ZM",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["ذهبي فخم","بنفسجي - أزرق","مشمشي ناعم","أسود رياضي"]},
-fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez AA ou AM ou ZM",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Or Luxe","Violet - Bleu","Pêche Doux","Noir Sport"]},
-en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type AA or AM or ZM",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Luxury Gold","Purple - Blue","Soft Peach","Black Sport"]}
+ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب AM او AA او ZM",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["ذهبي فخم","بنفسجي - أزرق","مشمشي ناعم","أسود رياضي"]},
+fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez AM ou AA ou ZM",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Or Luxe","Violet - Bleu","Pêche Doux","Noir Sport"]},
+en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type AM or AA or ZM",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Luxury Gold","Purple - Blue","Soft Peach","Black Sport"]}
 };
 function setLang(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;document.getElementById("t-sub").innerText=t.sub;document.getElementById("l-name").innerText=t.name;document.getElementById("t-hint").innerText=t.hint;document.getElementById("l-style").innerText=t.style;document.getElementById("l-color").innerText=t.color;document.getElementById("t-btn").innerText=t.btn;document.getElementById("t-pay").innerText=t.pay;document.getElementById("t-paynote").innerText=t.paynote;document.getElementById("t-foot").innerText=t.foot;t.o.forEach((v,i)=>document.getElementById("o"+(i+1)).innerText=v);t.c.forEach((v,i)=>document.getElementById("c"+(i+1)).innerText=v);document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+l).classList.add("active");}
-function gen(){let name=(document.getElementById("brand").value||"AA").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const out=document.getElementById("out");
+function gen(){let name=(document.getElementById("brand").value||"AM").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const out=document.getElementById("out");
 let A=name[0], B=name[1]||name[0]; let low=name.toLowerCase();
 out.innerHTML=`
-<div class="logoBox" style="background:#fff8e1"><div style="width:140px;height:140px;border:3px solid #111;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:7px;border:1.5px solid #b8860b;border-radius:50%"></div><div style="font-family:Didot,Georgia,serif;font-size:58px;letter-spacing:-5px;line-height:1;background:linear-gradient(115deg,#7a5a00,#f9e27a,#b8860b,#fff7b0,#8a6d1a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:bold">${A}<span style="font-size:50px">${B.toLowerCase()}</span></div><div style="position:absolute;bottom:14px;font-size:11px;letter-spacing:7px;color:#111;font-weight:bold">${name}</div></div></div>
-<div class="logoBox" style="background:#1a1a22"><div style="position:relative;width:135px;height:110px"><div style="position:absolute;left:0;top:0;font-family:Arial Black,sans-serif;font-size:84px;font-weight:900;line-height:1;background:linear-gradient(180deg,#c084fc,#7c3aed,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg)">${A}</div><div style="position:absolute;left:46px;top:0;font-family:Arial Black,sans-serif;font-size:84px;font-weight:900;line-height:1;background:linear-gradient(180deg,#e9d5ff,#a78bfa,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg)">${B}</div><div style="position:absolute;left:15px;bottom:8px;width:95px;height:11px;background:linear-gradient(90deg,#c084fc,#3b82f6);border-radius:20px;transform:rotate(-6deg)"></div></div></div>
-<div class="logoBox" style="background:#fffaf6"><div style="position:relative"><div style="font-family:Arial Rounded MT Bold,Arial,sans-serif;font-size:68px;font-weight:900;color:#fda47e;letter-spacing:-6px;line-height:1">${low}</div><div style="position:absolute;top:-20px;right:6px;font-size:20px">🤍</div></div><svg width="90" height="10" viewBox="0 0 90 10"><path d="M2 8 Q 45 0 88 8" fill="none" stroke="#fda47e" stroke-width="3" stroke-linecap="round"/></svg><div style="font-size:10px;letter-spacing:3px;color:#fdb891;margin-top:2px">AVENIR • SOFT</div></div>
-<div class="logoBox" style="background:white"><div style="font-family:Arial Black,sans-serif;font-size:62px;font-weight:900;color:#1a1a1a;letter-spacing:-4px;line-height:1;transform:skewX(-16deg)">${name}</div><svg width="150" height="22" viewBox="0 0 150 22"><path d="M2 22 C 40 4 100 2 148 8 C 100 14 40 20 2 22 Z" fill="#1a1a1a"/></svg><div style="font-size:9px;letter-spacing:3px;color:#111;margin-top:2px">AVENIR • SPORT</div></div>
+<!-- 1 PEACH - am + heart - مثل الصورة 1 -->
+<div class="logoBox" style="background:#ffffff"><div style="position:relative"><div style="font-family:Arial Rounded MT Bold,Arial,sans-serif;font-size:88px;font-weight:900;color:#ffab8a;letter-spacing:-8px;line-height:1">${low}</div><div style="position:absolute;top:-28px;right:8px;font-size:26px;opacity:.9">🤍</div></div></div>
+<!-- 2 PURPLE 3D - AM interlocked - مثل الصورة 2 -->
+<div class="logoBox" style="background:#1e1e28"><div style="position:relative;width:150px;height:120px"><div style="position:absolute;left:0;top:0;font-family:Arial Black,sans-serif;font-size:92px;font-weight:900;line-height:1;background:linear-gradient(180deg,#a855f7,#7c3aed,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-6deg)">${A}</div><div style="position:absolute;left:52px;top:0;font-family:Arial Black,sans-serif;font-size:92px;font-weight:900;line-height:1;background:linear-gradient(180deg,#c084fc,#8b5cf6,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-6deg)">${B}</div><div style="position:absolute;left:18px;bottom:12px;width:105px;height:12px;background:linear-gradient(90deg,#c084fc,#3b82f6);border-radius:20px;transform:rotate(-5deg)"></div></div></div>
+<!-- 3 GOLD - Am in double circle - مثل الصورة 3 -->
+<div class="logoBox" style="background:#ffffff"><div style="width:150px;height:150px;border:2.5px solid #111;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:8px;border:1px solid #c9a227;border-radius:50%"></div><div style="font-family:Didot,Georgia,serif;font-size:62px;letter-spacing:-4px;line-height:1;background:linear-gradient(115deg,#8a6d1a,#f9e27a,#d4af37,#fff7b0,#b8860b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:bold">${A}<span style="font-size:54px">${B.toLowerCase()}</span></div><div style="position:absolute;bottom:18px;font-size:12px;letter-spacing:8px;color:#111">${name}</div></div></div>
+<!-- 4 BLACK SPORT - AM + swoosh - مثل الصورة 4 -->
+<div class="logoBox" style="background:white"><div style="font-family:Arial Black,sans-serif;font-size:72px;font-weight:900;color:#1a1a1a;letter-spacing:-5px;line-height:1;transform:skewX(-14deg)">${name}</div><svg width="160" height="24" viewBox="0 0 160 24"><path d="M2 24 C 45 4 110 2 158 9 C 110 15 45 22 2 24 Z" fill="#1a1a1a"/></svg></div>
 `;
 }
 gen();
