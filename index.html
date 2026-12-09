@@ -6,73 +6,88 @@
 <title>AVENIR CV - 4,99€</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;background:#f4f1ec;margin:0;color:#222}
+body{font-family:Arial;background:#f4f1ec;margin:0;color:#222;padding-bottom:20px}
 .lang{display:flex;gap:6px;justify-content:center;padding:12px}
-.lang button{padding:7px 16px;border-radius:20px;border:1px solid #ccc;background:white}
+.lang button{padding:8px 18px;border-radius:20px;border:1px solid #ccc;background:white;cursor:pointer}
 .lang button.active{background:#1e2a3a;color:white}
-.hero{background:#1e2a3a;color:white;padding:28px 20px;text-align:center}
-.hero h1{margin:0;font-size:28px}
-.hero p{color:#d8d2c7}
-.badge{background:#c9a97a;color:#1e2a3a;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:bold;margin-top:8px}
-.wrap{max-width:440px;margin:auto;padding:14px}
+.hero{background:#1e2a3a;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
+.hero h1{margin:0;font-size:30px;letter-spacing:1px}
+.hero p{color:#d8d2c7;margin:8px 0}
+.badge{background:#c9a97a;color:#1e2a3a;display:inline-block;padding:7px 18px;border-radius:20px;font-weight:bold}
+.wrap{max-width:450px;margin:auto;padding:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;border-radius:14px;overflow:hidden;border:2px solid transparent;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card.sel{border-color:#c9a97a}
-.preview{height:175px;padding:12px;text-align:left}
-.preview .n{font-weight:bold;font-size:13px}
-.preview .j{font-size:11px;color:#888}
-.preview .line{height:5px;background:#eee;border-radius:5px;margin:5px 0}
-.preview .line2{height:5px;background:#e2ddd5;border-radius:5px;margin:5px 0;width:70%}
-.preview .dot{width:26px;height:26px;border-radius:50%;background:#ddd;margin-bottom:6px}
-.p1 .dot{background:#1e2a3a}.p2 .preview{background:#eef2f5}.p2 .dot{background:#2f5d8a}.p3 .preview{background:#faf6ef}.p3 .dot{background:#c9a97a}.p4 .dot{border:2px solid #c9a97a;background:white}.p5 .preview{background:#e8eef2}.p5 .dot{background:#1e3a5f}.p6 .preview{background:#eef3ec}.p6 .dot{background:#5a7d5a}
-.info{padding:9px;text-align:center}.info b{font-size:13px}.info p{font-size:11px;color:#888;margin:3px}
-.info button{width:100%;padding:8px;background:#1e2a3a;color:white;border:none;border-radius:8px}
-.form{background:white;border-radius:14px;padding:16px;margin-top:14px}
-.form h3{margin:0 0 8px}
-.form label{font-size:12px;color:#666}
-.form input,.form textarea{width:100%;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid #ddd}
-.pay{width:100%;padding:14px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px}
+.card{background:white;border-radius:14px;overflow:hidden;border:2px solid transparent;box-shadow:0 2px 12px rgba(0,0,0,.06);cursor:pointer}
+.card.sel{border-color:#c9a97a;box-shadow:0 0 0 2px #c9a97a}
+.pv{height:190px;overflow:hidden;font-size:11px;text-align:left}
+.n{font-weight:bold;font-size:13px}.j{font-size:11px;color:#888}
+.bar{height:4px;background:#eee;border-radius:4px;margin:5px 0}.bar2{height:4px;background:#ddd;border-radius:4px;margin:5px 0;width:65%}
+.t1 .head{background:#1e2a3a;color:white;padding:11px}.t1 .body{padding:10px}
+.t2{display:flex}.t2 .side{width:38%;background:#2f5d8a;color:white;padding:10px}.t2 .main{padding:10px;flex:1}
+.t3 .top{padding:10px;border-bottom:2px solid #c9a97a}.t3 .cols{display:flex}.t3 .cols div{flex:1;padding:8px}
+.t4{text-align:center;padding:14px}.t4 .circle{width:34px;height:34px;border:2px solid #c9a97a;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#c9a97a}
+.t5{display:flex;align-items:flex-start;padding:11px}.t5 .photo{width:46px;height:46px;border-radius:50%;background:#1e3a5f;color:white;display:flex;justify-content:center;align-items:center;font-weight:bold;flex-shrink:0;margin-right:9px;font-size:16px}
+.t6{padding:11px}.t6 .dotline{border-left:3px solid #5a7d5a;padding-left:8px;margin:7px 0}
+.info{padding:9px;text-align:center}.info b{font-size:13px}.info p{font-size:11px;color:#888;margin:3px}.info button{width:100%;padding:8px;background:#1e2a3a;color:white;border:none;border-radius:8px}
+.form{background:white;border-radius:14px;padding:16px;margin-top:14px}.form h3{margin:0 0 10px}.form label{font-size:12px;color:#666}.form input,.form textarea{width:100%;padding:11px;margin:4px 0 10px;border-radius:10px;border:1px solid #ddd;font-family:Arial}
+.pay{width:100%;padding:15px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px;cursor:pointer}.pay2{background:#c9a97a;color:#1e2a3a}
 .small{font-size:12px;color:#888;text-align:center}
 </style>
 </head>
 <body>
 <div class="lang"><button id="b-fr" class="active" onclick="setLang('fr')">FR</button><button id="b-ar" onclick="setLang('ar')">AR</button><button id="b-en" onclick="setLang('en')">EN</button></div>
-<div class="hero"><h1>AVENIR CV</h1><p id="sub">6 modèles • Aperçu en direct • 4,99€</p><div class="badge">4,99€ - Prix unique</div></div>
+<div class="hero"><h1>AVENIR CV</h1><p id="sub">6 modèles différents • Aperçu en direct • Téléchargement après paiement</p><div class="badge">4,99€ - Prix unique</div></div>
 <div class="wrap">
 <div class="grid" id="grid"></div>
 <div class="form">
 <h3 id="order">Tes infos - Remplis ton CV</h3>
-<label>Nom complet</label><input id="f-name" placeholder="Ex: Adam Benali" oninput="render()">
-<label>Poste visé</label><input id="f-job" placeholder="Ex: Vendeur" oninput="render()">
-<label>Téléphone</label><input id="f-phone" placeholder="Ex: 06 12 34 56 78" oninput="render()">
-<label>Email</label><input id="f-email" placeholder="Ex: adam@gmail.com" oninput="render()">
-<label>Expérience</label><textarea id="f-exp" rows="2" placeholder="Ex: 2 ans vendeur chez Zara" oninput="render()"></textarea>
-<label>Études</label><input id="f-edu" placeholder="Ex: Bac Pro Commerce" oninput="render()">
-<label>Compétences</label><input id="f-skill" placeholder="Ex: Vente, Anglais, Caisse" oninput="render()">
+<label id="l1">Nom complet</label><input id="f-name" placeholder="Ex: Adam Benali" oninput="render()">
+<label id="l2">Poste visé</label><input id="f-job" placeholder="Ex: Vendeur" oninput="render()">
+<label id="l3">Téléphone</label><input id="f-phone" placeholder="Ex: 06 12 34 56 78" oninput="render()">
+<label id="l4">Email</label><input id="f-email" placeholder="Ex: adam@gmail.com" oninput="render()">
+<label id="l5">Expérience</label><textarea id="f-exp" rows="2" placeholder="Ex: 2 ans vendeur chez Zara" oninput="render()"></textarea>
+<label id="l6">Études</label><input id="f-edu" placeholder="Ex: Bac Pro Commerce" oninput="render()">
+<label id="l7">Compétences</label><input id="f-skill" placeholder="Ex: Vente, Anglais, Caisse" oninput="render()">
 <p class="small" id="sel">Modèle choisi : Classique</p>
 </div>
 <button class="pay" id="payBtn" onclick="pay()">Payer 4,99€ - Télécharger</button>
-<p class="small">Paiement sécurisé • PDF instantané</p>
-<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px"><b>✅ Paiement réussi !</b><br><button class="pay" style="background:#c9a97a;color:#1e2a3a;margin-top:10px" onclick="downloadCV()">📥 Télécharger mon CV</button></div>
+<p class="small" id="note">Paiement sécurisé • PDF instantané • Sans abonnement</p>
+<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px;margin-top:10px"><b id="done">✅ Paiement réussi !</b><br><button class="pay pay2" style="margin-top:10px" onclick="downloadCV()">📥 Télécharger mon CV</button></div>
 </div>
 <script>
-const models=[{id:1,n:'Classique',c:'p1'},{id:2,n:'Moderne',c:'p2'},{id:3,n:'Minimal',c:'p3'},{id:4,n:'Elegant',c:'p4'},{id:5,n:'Pro',c:'p5'},{id:6,n:'Jeune',c:'p6'}];
-let sel=1, lang='fr';
-const T={fr:{sub:'6 modèles • Aperçu en direct • 4,99€',order:'Tes infos - Remplis ton CV',pay:'Payer 4,99€ - Télécharger',choose:'Modèle choisi : '},en:{sub:'6 models • Live preview • 4,99€',order:'Your info - Fill your CV',pay:'Pay 4,99€ - Download',choose:'Selected model: '},ar:{sub:'6 نماذج • معاينة مباشرة • 4,99€',order:'معلوماتك - عبي سيرتك',pay:'ادفع 4,99€ - حمّل',choose:'النموذج المختار: '}};
-function getVal(id,def){return document.getElementById(id).value.trim()||def;}
+const models=[
+{id:1,n:'Classique',d:'Header noir en haut'},
+{id:2,n:'Sidebar',d:'Barre bleue à gauche'},
+{id:3,n:'Double',d:'Deux colonnes'},
+{id:4,n:'Centré',d:'Nom au milieu + cercle'},
+{id:5,n:'Photo',d:'Photo ronde à gauche'},
+{id:6,n:'Timeline',d:'Ligne verticale temps'}];
+let sel=1,lang='fr';
+const T={
+fr:{sub:'6 modèles différents • Aperçu en direct • Téléchargement après paiement',order:'Tes infos - Remplis ton CV',pay:'Payer 4,99€ - Télécharger',note:'Paiement sécurisé • PDF instantané • Sans abonnement',done:'✅ Paiement réussi !',choose:'Modèle choisi : ',labels:['Nom complet','Poste visé','Téléphone','Email','Expérience','Études','Compétences']},
+en:{sub:'6 different models • Live preview • Download after payment',order:'Your info - Fill your CV',pay:'Pay 4,99€ - Download',note:'Secure payment • Instant PDF • No subscription',done:'✅ Payment successful!',choose:'Selected model: ',labels:['Full name','Target job','Phone','Email','Experience','Studies','Skills']},
+ar:{sub:'6 نماذج مختلفة • معاينة مباشرة • تحميل بعد الدفع',order:'معلوماتك - عبي سيرتك',pay:'ادفع 4,99€ - حمّل',note:'دفع آمن • PDF فوري • بدون اشتراك',done:'✅ تم الدفع بنجاح!',choose:'النموذج المختار: ',labels:['الاسم الكامل','الشغل المطلوب','الهاتف','الايميل','الخبرة','الدراسة','المهارات']}
+};
+function V(id,def){return document.getElementById(id).value.trim()||def;}
 function render(){
-let name=getVal('f-name','Ton Nom'), job=getVal('f-job','Poste visé'), exp=getVal('f-exp','Expérience...'), edu=getVal('f-edu','Études...'), skill=getVal('f-skill','Compétences...');
-document.getElementById('grid').innerHTML=models.map(m=>`
-<div class="card ${m.c} ${sel==m.id?'sel':''}" onclick="choose(${m.id})">
-<div class="preview"><div class="dot"></div><div class="n">${name}</div><div class="j">${job}</div><div class="line"></div><div style="font-size:10px;color:#666">${exp.slice(0,28)}</div><div class="line2"></div><div style="font-size:10px;color:#888">${edu.slice(0,22)}</div><div style="font-size:10px;color:#888;margin-top:4px">• ${skill.slice(0,24)}</div></div>
-<div class="info"><b>${m.n}</b><p>4,99€</p><button>Choisir</button></div>
-</div>`).join('');
+let name=V('f-name','Ton Nom'),job=V('f-job','Poste visé'),phone=V('f-phone','06 12 34 56 78'),email=V('f-email','email@gmail.com'),exp=V('f-exp','Expérience...'),edu=V('f-edu','Études...'),skill=V('f-skill','Compétences...');
+let first=name[0]||'A';
+let cards=models.map(m=>{
+let inner='';
+if(m.id==1) inner=`<div class="pv t1"><div class="head"><div class="n">${name}</div><div style="font-size:10px;color:#ccc">${job}</div><div style="font-size:9px;color:#aaa">${phone} | ${email.slice(0,16)}</div></div><div class="body"><div class="bar"></div><div style="font-size:10px">${exp.slice(0,32)}</div><div class="bar2"></div><div style="font-size:10px">${edu}</div></div></div>`;
+if(m.id==2) inner=`<div class="pv t2"><div class="side"><div style="font-weight:bold">${name}</div><div style="font-size:9px;margin-top:6px">${skill.slice(0,30)}</div><div style="font-size:9px;margin-top:6px">${phone}</div></div><div class="main"><div style="font-weight:bold">${job}</div><div style="font-size:10px">${exp.slice(0,32)}</div><div class="bar"></div><div style="font-size:10px">${edu}</div></div></div>`;
+if(m.id==3) inner=`<div class="pv t3"><div class="top"><div class="n">${name}</div><div class="j">${job} - ${phone}</div></div><div class="cols"><div><b>EXP</b><div style="font-size:10px">${exp.slice(0,26)}</div></div><div><b>ÉTUDES</b><div style="font-size:10px">${edu.slice(0,22)}</div></div></div><div style="padding:0 8px;font-size:10px">• ${skill.slice(0,26)}</div></div>`;
+if(m.id==4) inner=`<div class="pv t4"><div class="circle">${first}</div><div class="n">${name}</div><div class="j">${job}</div><div class="bar" style="width:60%;margin:6px auto"></div><div style="font-size:10px">${exp.slice(0,30)}</div><div style="font-size:10px">${edu}</div></div>`;
+if(m.id==5) inner=`<div class="pv t5"><div class="photo">${first}</div><div><div class="n">${name}</div><div class="j">${job}</div><div style="font-size:10px">${phone}</div><div style="font-size:10px">${exp.slice(0,28)}</div><div style="font-size:10px">• ${skill.slice(0,22)}</div></div></div>`;
+if(m.id==6) inner=`<div class="pv t6"><div class="n">${name} - ${job}</div><div class="dotline"><div style="font-size:10px">${exp.slice(0,32)}</div></div><div class="dotline"><div style="font-size:10px">${edu}</div></div><div class="dotline"><div style="font-size:10px">${skill}</div></div></div>`;
+return `<div class="card ${sel==m.id?'sel':''}" onclick="choose(${m.id})">${inner}<div class="info"><b>${m.n}</b><p>${m.d}</p><button>Choisir</button></div></div>`;
+}).join('');
+document.getElementById('grid').innerHTML=cards;
 document.getElementById('sel').textContent=T[lang].choose+models.find(x=>x.id==sel).n;
 }
 function choose(id){sel=id;render();}
-function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+l).classList.add('active');document.getElementById('sub').textContent=T[l].sub;document.getElementById('order').textContent=T[l].order;document.getElementById('payBtn').textContent=T[l].pay;render();}
-function pay(){if(!getVal('f-name','')){alert('Écris ton nom d’abord');return;}document.getElementById('dl').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
-function downloadCV(){let n=getVal('f-name','CV'), j=getVal('f-job',''), e=getVal('f-exp',''), ed=getVal('f-edu',''), s=getVal('f-skill',''), ph=getVal('f-phone',''), em=getVal('f-email','');let txt=`CV - ${models.find(x=>x.id==sel).n}\n\n${n}\n${j}\n${ph} | ${em}\n\nEXPERIENCE:\n${e}\n\nETUDES:\n${ed}\n\nCOMPETENCES:\n${s}`;let blob=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n+'-CV.txt';a.click();}
+function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+l).classList.add('active');document.getElementById('sub').textContent=T[l].sub;document.getElementById('order').textContent=T[l].order;document.getElementById('payBtn').textContent=T[l].pay;document.getElementById('note').textContent=T[l].note;document.getElementById('done').textContent=T[l].done;for(let i=0;i<7;i++){document.getElementById('l'+(i+1)).textContent=T[l].labels[i];}render();}
+function pay(){if(!V('f-name','')){alert('Écris ton nom d’abord');return;}document.getElementById('dl').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+function downloadCV(){let n=V('f-name','CV'),j=V('f-job',''),e=V('f-exp',''),ed=V('f-edu',''),s=V('f-skill',''),ph=V('f-phone',''),em=V('f-email','');let txt=`CV - ${models.find(x=>x.id==sel).n}\n\n${n}\n${j}\n${ph} | ${em}\n\nEXPERIENCE:\n${e}\n\nETUDES:\n${ed}\n\nCOMPETENCES:\n${s}`;let blob=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n+'-CV.txt';a.click();}
 render();
 </script>
 </body>
