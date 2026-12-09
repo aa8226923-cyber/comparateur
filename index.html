@@ -32,12 +32,12 @@ input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px
 <h1>AVENIR Logo Maker</h1>
 <p class="sub" id="t-sub">ولّد شعار احترافي بثواني</p>
 <label id="l-name">حرف اللوغو - اكتب حرف او حرفين</label>
-<input id="brand" value="A" maxlength="2" placeholder="A">
-<p class="hint" id="t-hint">مثال: اكتب A او YY او AV</p>
+<input id="brand" value="AM" maxlength="2" placeholder="AM">
+<p class="hint" id="t-hint">مثال: اكتب A او AM او ZM</p>
 <label id="l-style">ستايل الشعار</label>
 <select id="style"><option value="modern" id="o1">عصري</option><option value="luxury" id="o2">فاخر</option><option value="minimal" id="o3">بسيط</option><option value="bold" id="o4">جريء</option></select>
 <label id="l-color">لون الشعار</label>
-<select id="color"><option value="#111111,#d4af37" id="c1">أسود فخم + ذهبي</option><option value="#0f172a,#facc15" id="c2">كحلي + ذهبي</option><option value="#2d1b4e,#e879f9" id="c3">بنفسجي ملكي</option><option value="#064e3b,#a3e635" id="c4">أخضر زمردي</option></select>
+<select id="color"><option value="#d4af37,#111111" id="c1">ذهبي فخم</option><option value="#7c3aed,#2563eb" id="c2">بنفسجي - أزرق</option><option value="#fda47e,#fff1e6" id="c3">مشمشي ناعم</option><option value="#111111,#ffffff" id="c4">أسود رياضي</option></select>
 <button class="btn" onclick="gen()" id="t-btn">ولّد 4 شعارات ✨</button>
 <div class="grid" id="out"></div>
 <a class="btn btn-pay" href="https://buy.stripe.com/4gM4gB63QdzqfOwgqrafS01" target="_blank" id="t-pay">ادفع بالبطاقة 💳 - 9,90€</a>
@@ -46,25 +46,25 @@ input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px
 </div>
 <script>
 const T={
-ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب A او YY او AV",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["أسود فخم + ذهبي","كحلي + ذهبي","بنفسجي ملكي","أخضر زمردي"]},
-fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez A ou YY ou AV",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Noir Luxe + Or","Bleu Nuit + Or","Violet Royal","Vert Émeraude"]},
-en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type A or YY or AV",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Black Luxe + Gold","Navy + Gold","Royal Purple","Emerald Green"]}
+ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب A او AM او ZM",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["ذهبي فخم","بنفسجي - أزرق","مشمشي ناعم","أسود رياضي"]},
+fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez A ou AM ou ZM",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Or Luxe","Violet - Bleu","Pêche Doux","Noir Sport"]},
+en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type A or AM or ZM",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Luxury Gold","Purple - Blue","Soft Peach","Black Sport"]}
 };
 function setLang(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;document.getElementById("t-sub").innerText=t.sub;document.getElementById("l-name").innerText=t.name;document.getElementById("t-hint").innerText=t.hint;document.getElementById("l-style").innerText=t.style;document.getElementById("l-color").innerText=t.color;document.getElementById("t-btn").innerText=t.btn;document.getElementById("t-pay").innerText=t.pay;document.getElementById("t-paynote").innerText=t.paynote;document.getElementById("t-foot").innerText=t.foot;t.o.forEach((v,i)=>document.getElementById("o"+(i+1)).innerText=v);t.c.forEach((v,i)=>document.getElementById("c"+(i+1)).innerText=v);document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+l).classList.add("active");}
-function gen(){let name=(document.getElementById("brand").value||"A").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const col=document.getElementById("color").value.split(",");const c1=col[0],c2=col[1];const out=document.getElementById("out");
-let L1=name[0]||"A", L2=name[1]||"";
+function gen(){let name=(document.getElementById("brand").value||"AM").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const out=document.getElementById("out");
+let low=name.toLowerCase();
 out.innerHTML=`
-<!-- 1 SWOOSH NIKE -->
-<div class="logoBox" style="background:#111;color:white"><div style="font-family:Impact,sans-serif;font-size:48px;letter-spacing:2px">${name}</div><svg width="110" height="18" viewBox="0 0 110 18"><path d="M2 12 Q 30 2 55 10 Q 80 16 108 3 L 108 6 Q 80 20 55 13 Q 30 6 2 15 Z" fill="${c2}"/></svg><div style="font-size:10px;letter-spacing:4px;color:${c2};margin-top:4px">AVENIR • JUST DO IT</div></div>
+<!-- 1 GOLD LUXURY CIRCLE - like Am gold -->
+<div class="logoBox" style="background:#ffffff"><div style="width:125px;height:125px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative"><div style="position:absolute;inset:6px;border:1px solid #d4af37;border-radius:50%"></div><div style="font-family:Georgia,serif;font-size:42px;font-weight:bold;background:linear-gradient(180deg,#fff3a6,#d4af37,#8a6d1a,#fff3a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1">${name[0]}<span style="font-size:36px">${name[1]||""}</span></div><div style="font-size:11px;letter-spacing:5px;margin-top:2px">${name}</div></div></div>
 
-<!-- 2 SLASH CUT -->
-<div class="logoBox" style="background:#fdfbf7;color:${c1}"><div style="position:relative;font-family:Georgia,serif;font-size:46px;font-weight:bold;letter-spacing:2px">${name}<div style="position:absolute;left:-12px;top:50%;width:130%;height:5px;background:${c2};transform:rotate(-18deg);border-radius:10px"></div></div><div style="font-size:10px;letter-spacing:3px;margin-top:10px">AVENIR — CUT EDITION</div></div>
+<!-- 2 PURPLE BLUE 3D - like AM gradient -->
+<div class="logoBox" style="background:#17141f"><div style="font-family:Arial Black,sans-serif;font-size:52px;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#c084fc,#a855f7,#3b82f6,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg);text-shadow:0 8px 20px rgba(168,85,247,.4);position:relative">${name}<div style="position:absolute;left:10%;bottom:8px;width:70%;height:12px;background:linear-gradient(90deg,#a855f7,#3b82f6);border-radius:20px;opacity:.9;transform:rotate(-4deg)"></div></div><div style="font-size:9px;letter-spacing:4px;color:#a78bfa;margin-top:8px">AVENIR • 3D</div></div>
 
-<!-- 3 WING BETWEEN LETTERS -->
-<div class="logoBox" style="background:linear-gradient(135deg,${c1},#000);color:white"><div style="display:flex;align-items:center;gap:6px"><span style="font-family:Georgia,serif;font-size:42px;font-weight:bold">${L1}</span><div style="display:flex;flex-direction:column;gap:4px"><div style="width:32px;height:3px;background:${c2};transform:rotate(-12deg)"></div><div style="width:22px;height:3px;background:${c2};transform:rotate(10deg);margin-left:5px"></div></div><span style="font-family:Georgia,serif;font-size:42px;font-weight:bold">${L2||"•"}</span></div><div style="font-size:10px;letter-spacing:4px;color:${c2};margin-top:8px">★ AVENIR ★</div><div style="font-size:8px;letter-spacing:2px;opacity:.6">FLY • WING COLLECTION</div></div>
+<!-- 3 SOFT PEACH + HEART - like am peach -->
+<div class="logoBox" style="background:#fffaf6"><div style="position:relative"><div style="font-family:Arial,sans-serif;font-size:58px;font-weight:900;color:#fda47e;letter-spacing:-2px;line-height:1">${low}</div><div style="position:absolute;top:-14px;right:2px;font-size:14px">🧡</div></div><div style="font-size:10px;letter-spacing:3px;color:#fdb891;margin-top:6px">AVENIR • SOFT</div></div>
 
-<!-- 4 BROKEN CIRCLE -->
-<div class="logoBox" style="background:white;color:#111"><div style="position:relative;width:95px;height:95px"><svg width="95" height="95" viewBox="0 0 100 100" style="transform:rotate(-20deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="${c2}" stroke-width="5" stroke-dasharray="210 70" stroke-linecap="round"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:32px;font-weight:bold">${name}</div><div style="position:absolute;right:2px;top:8px;width:10px;height:10px;background:${c2};border-radius:50%"></div></div><div style="font-size:10px;letter-spacing:3px;margin-top:6px">AVENIR • MOTION</div></div>
+<!-- 4 BLACK SPORT SWOOSH - like AM black -->
+<div class="logoBox" style="background:#ffffff"><div style="font-family:Arial Black,sans-serif;font-size:48px;font-weight:900;letter-spacing:-1px;color:#111;transform:skewX(-14deg);line-height:1">${name}</div><svg width="140" height="18" viewBox="0 0 140 18"><path d="M2 16 Q 50 2 138 6 Q 80 14 35 18 Z" fill="#111"/></svg><div style="font-size:9px;letter-spacing:3px;color:#111;margin-top:2px">AVENIR • SPORT</div></div>
 `;
 }
 gen();
