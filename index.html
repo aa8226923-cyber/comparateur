@@ -16,11 +16,8 @@ label{font-weight:bold;display:block;margin-top:15px}
 input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:6px;font-size:20px;text-align:center;font-weight:bold}
 .btn{width:100%;background:#facc15;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px;display:block;text-align:center;text-decoration:none;color:black}
 .btn-pay{background:#635bff;color:white;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.logoBox{border-radius:14px;height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:10px;position:relative;overflow:hidden}
-.logoBox b{font-size:34px;letter-spacing:2px;line-height:1}
-.logoBox span{font-size:11px;letter-spacing:2px;margin-top:6px}
-.circle{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid;font-size:32px;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.logoBox{border-radius:16px;height:170px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .pay-note{text-align:center;color:#64748b;font-size:13px;margin-top:8px}
 .hint{font-size:13px;color:#64748b;margin-top:6px;text-align:center}
 </style>
@@ -40,7 +37,7 @@ input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px
 <label id="l-style">ستايل الشعار</label>
 <select id="style"><option value="modern" id="o1">عصري</option><option value="luxury" id="o2">فاخر</option><option value="minimal" id="o3">بسيط</option><option value="bold" id="o4">جريء</option></select>
 <label id="l-color">لون الشعار</label>
-<select id="color"><option value="#2563eb,#facc15" id="c1">أزرق + ذهبي</option><option value="#111827,#facc15" id="c2">أسود + ذهبي</option><option value="#7c3aed,#f472b6" id="c3">بنفسجي + وردي</option><option value="#059669,#a3e635" id="c4">أخضر</option></select>
+<select id="color"><option value="#1a1a2e,#d4af37" id="c1">أسود فخم + ذهبي</option><option value="#0f172a,#facc15" id="c2">كحلي + ذهبي</option><option value="#2d1b4e,#e879f9" id="c3">بنفسجي ملكي</option><option value="#064e3b,#a3e635" id="c4">أخضر زمردي</option></select>
 <button class="btn" onclick="gen()" id="t-btn">ولّد 4 شعارات ✨</button>
 <div class="grid" id="out"></div>
 <a class="btn btn-pay" href="https://buy.stripe.com/4gM4gB63QdzqfOwgqrafS01" target="_blank" id="t-pay">ادفع بالبطاقة 💳 - 9,90€</a>
@@ -49,17 +46,20 @@ input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px
 </div>
 <script>
 const T={
-ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب A او YY او AV",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["أزرق + ذهبي","أسود + ذهبي","بنفسجي + وردي","أخضر"]},
-fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez A ou YY ou AV",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Bleu + Doré","Noir + Doré","Violet + Rose","Vert"]},
-en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type A or YY or AV",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Blue + Gold","Black + Gold","Purple + Pink","Green"]}
+ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب A او YY او AV",style:"ستايل الشعار",color:"لون الشعار",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl",o:["عصري","فاخر","بسيط","جريء"],c:["أسود فخم + ذهبي","كحلي + ذهبي","بنفسجي ملكي","أخضر زمردي"]},
+fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez A ou YY ou AV",style:"Style du logo",color:"Couleur du logo",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr",o:["Moderne","Luxe","Minimaliste","Audacieux"],c:["Noir Luxe + Or","Bleu Nuit + Or","Violet Royal","Vert Émeraude"]},
+en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type A or YY or AV",style:"Logo Style",color:"Logo Color",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr",o:["Modern","Luxury","Minimal","Bold"],c:["Black Luxe + Gold","Navy + Gold","Royal Purple","Emerald Green"]}
 };
 function setLang(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;document.getElementById("t-sub").innerText=t.sub;document.getElementById("l-name").innerText=t.name;document.getElementById("t-hint").innerText=t.hint;document.getElementById("l-style").innerText=t.style;document.getElementById("l-color").innerText=t.color;document.getElementById("t-btn").innerText=t.btn;document.getElementById("t-pay").innerText=t.pay;document.getElementById("t-paynote").innerText=t.paynote;document.getElementById("t-foot").innerText=t.foot;t.o.forEach((v,i)=>document.getElementById("o"+(i+1)).innerText=v);t.c.forEach((v,i)=>document.getElementById("c"+(i+1)).innerText=v);document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+l).classList.add("active");}
 function gen(){let name=(document.getElementById("brand").value||"A").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const col=document.getElementById("color").value.split(",");const c1=col[0],c2=col[1];const out=document.getElementById("out");
 out.innerHTML=`
-<div class="logoBox" style="background:${c1};color:white"><b style="font-family:Arial Black">${name}</b><div style="width:40px;height:3px;background:${c2};margin-top:8px"></div><span style="color:${c2}">AVENIR • PREMIUM</span></div>
-<div class="logoBox" style="background:#ffffff;color:${c1};border:2px solid ${c1}"><div class="circle" style="border-color:${c2};color:${c1}">${name}</div><span style="color:#64748b">AVENIR</span></div>
-<div class="logoBox" style="background:#111827;color:white"><div style="font-size:11px;letter-spacing:4px;color:${c2}">★ AVENIR ★</div><b style="font-family:Georgia;font-size:42px;margin-top:6px">${name}</b><span style="color:${c2}">LUXURY BRAND</span></div>
-<div class="logoBox" style="background:#f8fafc;color:${c1};border:2px dashed ${c2}"><b style="font-family:Impact;font-weight:400;letter-spacing:6px">${name}</b><span style="color:#111827">— AVENIR —</span></div>
+<div class="logoBox" style="background:linear-gradient(145deg,#111111,#2a2a2a);color:white;border:1px solid ${c2}"><div style="font-size:22px">👑</div><div style="font-family:Georgia,serif;font-size:44px;font-weight:bold;background:linear-gradient(180deg,#fff7cc,#d4af37,#fff7cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px">${name}</div><div style="width:55px;height:1px;background:${c2};margin:8px 0"></div><div style="font-size:10px;letter-spacing:4px;color:${c2}">AVENIR • PARIS</div></div>
+
+<div class="logoBox" style="background:#fdfbf7;color:${c1}"><div style="width:92px;height:92px;border:2px solid ${c2};border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative"><div style="position:absolute;top:-8px;background:#fdfbf7;padding:0 6px;font-size:10px;color:${c2}">★ ★ ★</div><div style="font-family:Georgia,serif;font-size:32px;font-weight:bold">${name}</div><div style="font-size:7px;letter-spacing:2px">EST. 2026</div></div><div style="font-size:10px;letter-spacing:3px;margin-top:8px">AVENIR</div></div>
+
+<div class="logoBox" style="background:#000;color:white"><div style="font-family:Impact,Arial Black,sans-serif;font-size:52px;letter-spacing:2px;transform:skewX(-6deg);text-shadow:3px 3px 0 ${c2}">${name}</div><div style="background:${c2};color:black;padding:3px 12px;font-size:11px;font-weight:900;letter-spacing:2px;margin-top:8px;transform:skewX(-6deg)">AVENIR STREET</div><div style="font-size:9px;letter-spacing:2px;margin-top:6px;opacity:.7">NEW COLLECTION • 2026</div></div>
+
+<div class="logoBox" style="background:white;color:#111;border:1px solid #e5e5e5"><div style="font-size:9px;letter-spacing:5px;color:#999">MAISON</div><div style="font-family:Georgia,serif;font-size:40px;font-weight:300;letter-spacing:8px;margin:6px 0">${name}</div><div style="display:flex;gap:4px;align-items:center"><div style="width:30px;height:1px;background:#d4af37"></div><div style="font-size:9px;color:#d4af37">◆</div><div style="width:30px;height:1px;background:#d4af37"></div></div><div style="font-size:10px;letter-spacing:4px;margin-top:6px">AVENIR</div></div>
 `;
 }
 gen();
