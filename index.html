@@ -11,7 +11,7 @@ body{font-family:Arial;background:#f4f1ec;margin:0;color:#222;padding-bottom:20p
 .lang button{padding:8px 18px;border-radius:20px;border:1px solid #ccc;background:white;cursor:pointer}
 .lang button.active{background:#1e2a3a;color:white}
 .hero{background:#1e2a3a;color:white;padding:28px 20px;text-align:center;border-radius:0 0 20px 20px}
-.hero h1{margin:0;font-size:30px;letter-spacing:1px}
+.hero h1{margin:0;font-size:30px}
 .hero p{color:#d8d2c7;margin:8px 0}
 .badge{background:#c9a97a;color:#1e2a3a;display:inline-block;padding:7px 18px;border-radius:20px;font-weight:bold}
 .wrap{max-width:450px;margin:auto;padding:14px}
@@ -29,13 +29,13 @@ body{font-family:Arial;background:#f4f1ec;margin:0;color:#222;padding-bottom:20p
 .t6{padding:11px}.t6 .dotline{border-left:3px solid #5a7d5a;padding-left:8px;margin:7px 0}
 .info{padding:9px;text-align:center}.info b{font-size:13px}.info p{font-size:11px;color:#888;margin:3px}.info button{width:100%;padding:8px;background:#1e2a3a;color:white;border:none;border-radius:8px}
 .form{background:white;border-radius:14px;padding:16px;margin-top:14px}.form h3{margin:0 0 10px}.form label{font-size:12px;color:#666}.form input,.form textarea{width:100%;padding:11px;margin:4px 0 10px;border-radius:10px;border:1px solid #ddd;font-family:Arial}
-.pay{width:100%;padding:15px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px;cursor:pointer}.pay2{background:#c9a97a;color:#1e2a3a}
+.pay{width:100%;padding:15px;background:#1e2a3a;color:white;border:none;border-radius:12px;font-size:16px;margin-top:12px;cursor:pointer}
 .small{font-size:12px;color:#888;text-align:center}
 </style>
 </head>
 <body>
 <div class="lang"><button id="b-fr" class="active" onclick="setLang('fr')">FR</button><button id="b-ar" onclick="setLang('ar')">AR</button><button id="b-en" onclick="setLang('en')">EN</button></div>
-<div class="hero"><h1>AVENIR CV</h1><p id="sub">6 modèles différents • Aperçu en direct • Téléchargement après paiement</p><div class="badge">4,99€ - Prix unique</div></div>
+<div class="hero"><h1>AVENIR CV</h1><p id="sub">6 modèles différents • Aperçu gratuit • Téléchargement après paiement</p><div class="badge">4,99€ - Prix unique</div></div>
 <div class="wrap">
 <div class="grid" id="grid"></div>
 <div class="form">
@@ -51,8 +51,19 @@ body{font-family:Arial;background:#f4f1ec;margin:0;color:#222;padding-bottom:20p
 </div>
 <button class="pay" id="payBtn" onclick="pay()">Payer 4,99€ - Télécharger</button>
 <p class="small" id="note">Paiement sécurisé • PDF instantané • Sans abonnement</p>
-<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px;margin-top:10px"><b id="done">✅ Paiement réussi !</b><br><button class="pay pay2" style="margin-top:10px" onclick="downloadCV()">📥 Télécharger mon CV</button></div>
+<div id="dl" style="display:none;text-align:center;background:#e6f4e6;padding:14px;border-radius:12px;margin-top:10px"><b id="done">✅ Paiement réussi ! Téléchargement...</b></div>
 </div>
+
+<!-- MODAL APERÇU -->
+<div id="previewModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:999;padding:20px;overflow:auto">
+<div style="background:white;max-width:400px;margin:20px auto;padding:24px;border-radius:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="pvTitle">Aperçu - Classique</b><button onclick="closePv()" style="border:none;background:none;font-size:22px;cursor:pointer">✕</button></div>
+<div id="pvBody" style="margin-top:14px"></div>
+<button class="pay" onclick="closePv();document.getElementById('payBtn').scrollIntoView({behavior:'smooth'})">J'aime - Payer 4,99€</button>
+<p class="small">Aperçu gratuit - Téléchargement après paiement</p>
+</div>
+</div>
+
 <script>
 const models=[
 {id:1,n:'Classique',d:'Header noir en haut'},
@@ -63,9 +74,9 @@ const models=[
 {id:6,n:'Timeline',d:'Ligne verticale temps'}];
 let sel=1,lang='fr';
 const T={
-fr:{sub:'6 modèles différents • Aperçu en direct • Téléchargement après paiement',order:'Tes infos - Remplis ton CV',pay:'Payer 4,99€ - Télécharger',note:'Paiement sécurisé • PDF instantané • Sans abonnement',done:'✅ Paiement réussi !',choose:'Modèle choisi : ',labels:['Nom complet','Poste visé','Téléphone','Email','Expérience','Études','Compétences']},
-en:{sub:'6 different models • Live preview • Download after payment',order:'Your info - Fill your CV',pay:'Pay 4,99€ - Download',note:'Secure payment • Instant PDF • No subscription',done:'✅ Payment successful!',choose:'Selected model: ',labels:['Full name','Target job','Phone','Email','Experience','Studies','Skills']},
-ar:{sub:'6 نماذج مختلفة • معاينة مباشرة • تحميل بعد الدفع',order:'معلوماتك - عبي سيرتك',pay:'ادفع 4,99€ - حمّل',note:'دفع آمن • PDF فوري • بدون اشتراك',done:'✅ تم الدفع بنجاح!',choose:'النموذج المختار: ',labels:['الاسم الكامل','الشغل المطلوب','الهاتف','الايميل','الخبرة','الدراسة','المهارات']}
+fr:{sub:'6 modèles différents • Aperçu gratuit • Téléchargement après paiement',order:'Tes infos - Remplis ton CV',pay:'Payer 4,99€ - Télécharger',note:'Paiement sécurisé • PDF instantané • Sans abonnement',done:'✅ Paiement réussi ! Téléchargement...',choose:'Modèle choisi : ',labels:['Nom complet','Poste visé','Téléphone','Email','Expérience','Études','Compétences']},
+en:{sub:'6 different models • Free preview • Download after payment',order:'Your info - Fill your CV',pay:'Pay 4,99€ - Download',note:'Secure payment • Instant PDF • No subscription',done:'✅ Payment successful! Downloading...',choose:'Selected model: ',labels:['Full name','Target job','Phone','Email','Experience','Studies','Skills']},
+ar:{sub:'6 نماذج مختلفة • معاينة مجانية • تحميل بعد الدفع',order:'معلوماتك - عبي سيرتك',pay:'ادفع 4,99€ - حمّل',note:'دفع آمن • PDF فوري • بدون اشتراك',done:'✅ تم الدفع بنجاح! جاري التحميل...',choose:'النموذج المختار: ',labels:['الاسم الكامل','الشغل المطلوب','الهاتف','الايميل','الخبرة','الدراسة','المهارات']}
 };
 function V(id,def){return document.getElementById(id).value.trim()||def;}
 function render(){
@@ -79,15 +90,33 @@ if(m.id==3) inner=`<div class="pv t3"><div class="top"><div class="n">${name}</d
 if(m.id==4) inner=`<div class="pv t4"><div class="circle">${first}</div><div class="n">${name}</div><div class="j">${job}</div><div class="bar" style="width:60%;margin:6px auto"></div><div style="font-size:10px">${exp.slice(0,30)}</div><div style="font-size:10px">${edu}</div></div>`;
 if(m.id==5) inner=`<div class="pv t5"><div class="photo">${first}</div><div><div class="n">${name}</div><div class="j">${job}</div><div style="font-size:10px">${phone}</div><div style="font-size:10px">${exp.slice(0,28)}</div><div style="font-size:10px">• ${skill.slice(0,22)}</div></div></div>`;
 if(m.id==6) inner=`<div class="pv t6"><div class="n">${name} - ${job}</div><div class="dotline"><div style="font-size:10px">${exp.slice(0,32)}</div></div><div class="dotline"><div style="font-size:10px">${edu}</div></div><div class="dotline"><div style="font-size:10px">${skill}</div></div></div>`;
-return `<div class="card ${sel==m.id?'sel':''}" onclick="choose(${m.id})">${inner}<div class="info"><b>${m.n}</b><p>${m.d}</p><button>Choisir</button></div></div>`;
+return `<div class="card ${sel==m.id?'sel':''}" onclick="choose(${m.id})">${inner}<div class="info"><b>${m.n}</b><p>${m.d}</p><button onclick="event.stopPropagation();choose(${m.id});openPv()">👁️ Aperçu</button></div></div>`;
 }).join('');
 document.getElementById('grid').innerHTML=cards;
 document.getElementById('sel').textContent=T[lang].choose+models.find(x=>x.id==sel).n;
 }
 function choose(id){sel=id;render();}
 function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('b-'+l).classList.add('active');document.getElementById('sub').textContent=T[l].sub;document.getElementById('order').textContent=T[l].order;document.getElementById('payBtn').textContent=T[l].pay;document.getElementById('note').textContent=T[l].note;document.getElementById('done').textContent=T[l].done;for(let i=0;i<7;i++){document.getElementById('l'+(i+1)).textContent=T[l].labels[i];}render();}
-function pay(){if(!V('f-name','')){alert('Écris ton nom d’abord');return;}document.getElementById('dl').style.display='block';window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
-function downloadCV(){let n=V('f-name','CV'),j=V('f-job',''),e=V('f-exp',''),ed=V('f-edu',''),s=V('f-skill',''),ph=V('f-phone',''),em=V('f-email','');let txt=`CV - ${models.find(x=>x.id==sel).n}\n\n${n}\n${j}\n${ph} | ${em}\n\nEXPERIENCE:\n${e}\n\nETUDES:\n${ed}\n\nCOMPETENCES:\n${s}`;let blob=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n+'-CV.txt';a.click();}
+function openPv(){
+let n=V('f-name','Ton Nom'),j=V('f-job','Poste'),e=V('f-exp','...'),ed=V('f-edu','...'),s=V('f-skill','...'),ph=V('f-phone',''),em=V('f-email','');
+document.getElementById('pvTitle').textContent='Aperçu - '+models.find(x=>x.id==sel).n;
+document.getElementById('pvBody').innerHTML=`<h2 style="margin:0">${n}</h2><p style="color:#c9a97a;margin:4px 0">${j}</p><p style="font-size:13px">${ph} | ${em}</p><hr><b>EXPÉRIENCE</b><p>${e}</p><b>ÉTUDES</b><p>${ed}</p><b>COMPÉTENCES</b><p>${s}</p>`;
+document.getElementById('previewModal').style.display='block';
+}
+function closePv(){document.getElementById('previewModal').style.display='none';}
+function pay(){
+let n=document.getElementById('f-name');
+if(!n.value.trim()){n.style.border='2px solid red';n.placeholder='⚠️ Écris ton nom ici !';n.focus();return;}
+document.getElementById('dl').style.display='block';
+setTimeout(()=>{downloadCV();},800);
+}
+function downloadCV(){
+let n=V('f-name','CV'),j=V('f-job',''),e=V('f-exp',''),ed=V('f-edu',''),s=V('f-skill',''),ph=V('f-phone',''),em=V('f-email','');
+let m=models.find(x=>x.id==sel).n;
+let w=window.open('','_blank');
+w.document.write(`<html><head><title>${n} - CV</title><style>body{font-family:Arial;padding:40px;max-width:650px;margin:auto;color:#222}h1{margin:0;font-size:32px;color:#1e2a3a}h2{color:#c9a97a;font-size:16px;margin:4px 0 20px}.box{border-top:2px solid #c9a97a;padding:14px 0}b{color:#1e2a3a}</style></head><body><p style="color:#888">Modèle: ${m} | AVENIR CV</p><h1>${n}</h1><h2>${j}</h2><p>${ph} | ${em}</p><div class="box"><b>EXPERIENCE</b><p>${e}</p></div><div class="box"><b>ETUDES</b><p>${ed}</p></div><div class="box"><b>COMPETENCES</b><p>${s}</p></div><p style="text-align:center;color:#888;font-size:12px">Fait avec AVENIR CV</p></body></html>`);
+w.document.close(); w.print();
+}
 render();
 </script>
 </body>
