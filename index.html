@@ -13,7 +13,7 @@ body{margin:0;background:#0f172a;color:white;text-align:center;padding:20px}
 h1{font-size:32px;margin:5px 0}
 p.sub{color:#64748b}
 label{font-weight:bold;display:block;margin-top:15px}
-input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:6px;font-size:20px;text-align:center;font-weight:bold}
+input{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px;margin-top:6px;font-size:20px;text-align:center;font-weight:bold}
 .btn{width:100%;background:#facc15;border:none;padding:15px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px;display:block;text-align:center;text-decoration:none;color:black}
 .btn-pay{background:#635bff;color:white;margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
@@ -41,19 +41,18 @@ input,select{width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px
 <p style="text-align:center;color:#94a3b8;font-size:13px" id="t-foot">صُنع بحب - AVENIR © 2026</p>
 </div>
 <script>
+const T={
+ar:{sub:"ولّد شعار احترافي بثواني",name:"حرف اللوغو - اكتب حرف او حرفين",hint:"مثال: اكتب AM او ZM",btn:"ولّد 4 شعارات ✨",pay:"ادفع بالبطاقة 💳 - 9,90€",paynote:"دفع آمن عبر Stripe - تحصل على 4 شعارات بجودة عالية",foot:"صُنع بحب - AVENIR © 2026",dir:"rtl"},
+fr:{sub:"Générez un logo professionnel en quelques secondes",name:"Lettre du logo - 1 ou 2 lettres",hint:"Exemple: Tapez AM ou ZM",btn:"Générer 4 logos ✨",pay:"Payer par carte 💳 - 9,90€",paynote:"Paiement sécurisé via Stripe - Recevez 4 logos haute qualité",foot:"Fait avec amour - AVENIR © 2026",dir:"ltr"},
+en:{sub:"Generate a professional logo in seconds",name:"Logo Letter - Type 1 or 2 letters",hint:"Example: Type AM or ZM",btn:"Generate 4 Logos ✨",pay:"Pay by Card 💳 - €9.90",paynote:"Secure payment via Stripe - Get 4 high-quality logos",foot:"Made with love - AVENIR © 2026",dir:"ltr"}
+};
+function setLang(l){const t=T[l];document.documentElement.lang=l;document.documentElement.dir=t.dir;document.getElementById("t-sub").innerText=t.sub;document.getElementById("l-name").innerText=t.name;document.getElementById("t-hint").innerText=t.hint;document.getElementById("t-btn").innerText=t.btn;document.getElementById("t-pay").innerText=t.pay;document.getElementById("t-paynote").innerText=t.paynote;document.getElementById("t-foot").innerText=t.foot;document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+l).classList.add("active");}
 function gen(){let name=(document.getElementById("brand").value||"AM").toUpperCase().slice(0,2);document.getElementById("brand").value=name;const out=document.getElementById("out");
 let A=name[0], B=name[1]||name[0]; let low=name.toLowerCase();
 out.innerHTML=`
-<!-- 1 GOLD - like image 1 -->
-<div class="logoBox" style="background:white"><div style="width:130px;height:130px;border:2.5px solid #111;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:7px;border:1px solid #c9a227;border-radius:50%"></div><div style="font-family:Didot,Georgia,serif;font-size:56px;font-weight:400;letter-spacing:-6px;line-height:1;background:linear-gradient(115deg,#8a6d1a 0%,#f9e27a 25%,#d4af37 45%,#fff7b0 60%,#b8860b 80%,#f9e27a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #8a6d1a)">${A}<span style="font-size:48px">${B.toLowerCase()}</span></div><div style="position:absolute;bottom:16px;font-size:11px;letter-spacing:8px;color:#111">${name}</div></div></div>
-
-<!-- 2 PURPLE RIBBON - like image 2 - overlapping -->
-<div class="logoBox" style="background:#1a1a22"><div style="position:relative;width:140px;height:110px"><div style="position:absolute;left:0;top:0;font-family:Arial Black,sans-serif;font-size:88px;font-weight:900;line-height:1;background:linear-gradient(180deg,#c084fc,#7c3aed,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg);opacity:.95">${A}</div><div style="position:absolute;left:48px;top:0;font-family:Arial Black,sans-serif;font-size:88px;font-weight:900;line-height:1;background:linear-gradient(180deg,#e9d5ff,#a78bfa,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg);mix-blend-mode:screen">${B}</div><div style="position:absolute;left:18px;bottom:6px;width:90px;height:12px;background:linear-gradient(90deg,#c084fc,#3b82f6);border-radius:20px;transform:rotate(-6deg);box-shadow:0 4px 10px rgba(0,0,0,.5)"></div></div></div>
-
-<!-- 3 PEACH SOFT - like image 3 -->
+<div class="logoBox" style="background:white"><div style="width:130px;height:130px;border:2.5px solid #111;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:7px;border:1px solid #c9a227;border-radius:50%"></div><div style="font-family:Didot,Georgia,serif;font-size:56px;font-weight:400;letter-spacing:-6px;line-height:1;background:linear-gradient(115deg,#8a6d1a 0%,#f9e27a 25%,#d4af37 45%,#fff7b0 60%,#b8860b 80%,#f9e27a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${A}<span style="font-size:48px">${B.toLowerCase()}</span></div><div style="position:absolute;bottom:16px;font-size:11px;letter-spacing:8px;color:#111">${name}</div></div></div>
+<div class="logoBox" style="background:#1a1a22"><div style="position:relative;width:140px;height:110px"><div style="position:absolute;left:0;top:0;font-family:Arial Black,sans-serif;font-size:88px;font-weight:900;line-height:1;background:linear-gradient(180deg,#c084fc,#7c3aed,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg)">${A}</div><div style="position:absolute;left:48px;top:0;font-family:Arial Black,sans-serif;font-size:88px;font-weight:900;line-height:1;background:linear-gradient(180deg,#e9d5ff,#a78bfa,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;transform:skewX(-8deg)">${B}</div><div style="position:absolute;left:18px;bottom:6px;width:90px;height:12px;background:linear-gradient(90deg,#c084fc,#3b82f6);border-radius:20px;transform:rotate(-6deg)"></div></div></div>
 <div class="logoBox" style="background:#fffaf6"><div style="position:relative"><div style="font-family:Arial Rounded MT Bold,Arial,sans-serif;font-size:72px;font-weight:900;color:#fda47e;letter-spacing:-6px;line-height:1">${low}</div><div style="position:absolute;top:-22px;right:8px;font-size:22px">🤍</div></div><div style="font-size:10px;letter-spacing:3px;color:#fdb891;margin-top:4px">AVENIR • SOFT</div></div>
-
-<!-- 4 BLACK SPORT - like image 4 -->
 <div class="logoBox" style="background:white"><div style="font-family:Arial Black,sans-serif;font-size:64px;font-weight:900;color:#1a1a1a;letter-spacing:-4px;line-height:1;transform:skewX(-16deg)">${name}</div><svg width="150" height="22" viewBox="0 0 150 22" style="margin-top:-2px"><path d="M2 22 C 40 4 100 2 148 8 C 100 14 40 20 2 22 Z" fill="#1a1a1a"/></svg></div>
 `;
 }
