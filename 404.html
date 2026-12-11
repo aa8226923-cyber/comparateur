@@ -32,5 +32,34 @@ a.btn:hover{background:#e3c35c}
     <a href="https://www.ahmadhilal-design.fr/">Site principal</a>
   </div>
 </div>
+<script>
+"use strict";
+const NF_I18N = {"fr":{"title":"Page introuvable — AVENIR CV","text":"Cette page n'existe pas ou a été déplacée. Revenez à l'accueil pour créer votre CV professionnel.","btn":"Créer mon CV","mentions":"Mentions légales","cgv":"Conditions de vente","conf":"Confidentialité","main":"Site principal"},"en":{"title":"Page not found — AVENIR CV","text":"This page does not exist or has been moved. Go back home to create your professional CV.","btn":"Create my CV","mentions":"Legal notice","cgv":"Terms of sale","conf":"Privacy","main":"Main website"},"es":{"title":"Página no encontrada — AVENIR CV","text":"Esta página no existe o se ha movido. Vuelve al inicio para crear tu CV profesional.","btn":"Crear mi CV","mentions":"Aviso legal","cgv":"Condiciones de venta","conf":"Privacidad","main":"Sitio principal"},"pt":{"title":"Página não encontrada — AVENIR CV","text":"Esta página não existe ou foi movida. Volte ao início para criar o seu CV profissional.","btn":"Criar o meu CV","mentions":"Aviso legal","cgv":"Condições de venda","conf":"Privacidade","main":"Site principal"},"de":{"title":"Seite nicht gefunden — AVENIR CV","text":"Diese Seite existiert nicht oder wurde verschoben. Kehren Sie zur Startseite zurück, um Ihren professionellen Lebenslauf zu erstellen.","btn":"Lebenslauf erstellen","mentions":"Impressum","cgv":"Verkaufsbedingungen","conf":"Datenschutz","main":"Hauptwebsite"},"it":{"title":"Pagina non trovata — AVENIR CV","text":"Questa pagina non esiste o è stata spostata. Torna alla home per creare il tuo CV professionale.","btn":"Crea il mio CV","mentions":"Note legali","cgv":"Condizioni di vendita","conf":"Privacy","main":"Sito principale"},"ar":{"title":"الصفحة غير موجودة — AVENIR CV","text":"هذه الصفحة غير موجودة أو تم نقلها. عد إلى الرئيسية لإنشاء سيرتك الذاتية الاحترافية.","btn":"إنشاء سيرتي","mentions":"الإشعارات القانونية","cgv":"شروط البيع","conf":"الخصوصية","main":"الموقع الرئيسي"},"nl":{"title":"Pagina niet gevonden — AVENIR CV","text":"Deze pagina bestaat niet of is verplaatst. Ga terug naar de startpagina om uw professionele cv te maken.","btn":"Mijn cv maken","mentions":"Juridische vermeldingen","cgv":"Verkoopvoorwaarden","conf":"Privacy","main":"Hoofdwebsite"},"tr":{"title":"Sayfa bulunamadı — AVENIR CV","text":"Bu sayfa yok veya taşınmış. Profesyonel CV'nizi oluşturmak için ana sayfaya dönün.","btn":"CV'mi oluştur","mentions":"Yasal bildirimler","cgv":"Satış koşulları","conf":"Gizlilik","main":"Ana site"},"ru":{"title":"Страница не найдена — AVENIR CV","text":"Эта страница не существует или была перемещена. Вернитесь на главную, чтобы создать профессиональное резюме.","btn":"Создать резюме","mentions":"Правовая информация","cgv":"Условия продажи","conf":"Конфиденциальность","main":"Главный сайт"}};
+(function(){
+  function detect(){
+    try{
+      const p=new URLSearchParams(location.search).get("lang");
+      if(p && NF_I18N[p]) return p;
+      const s=localStorage.getItem("avenir_cv_lang");
+      if(s && NF_I18N[s]) return s;
+      const navs=(navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language||"fr"];
+      for(const n of navs){ const c=String(n).toLowerCase().split("-")[0]; if(NF_I18N[c]) return c; }
+    }catch(e){}
+    return "fr";
+  }
+  const L=detect(), d=NF_I18N[L]||NF_I18N.fr;
+  document.documentElement.lang=L;
+  document.documentElement.dir=(L==="ar") ? "rtl" : "ltr";
+  document.title=d.title;
+  const p=document.querySelector(".card p"); if(p) p.textContent=d.text;
+  const b=document.querySelector("a.btn"); if(b){ b.textContent=d.btn; b.setAttribute("href","index.html?lang="+L); }
+  const links=document.querySelectorAll(".links a");
+  const map=[["mentions-legales.html","mentions"],["cgv.html","cgv"],["confidentialite.html","conf"]];
+  links.forEach(function(a,i){
+    if(i<3){ a.textContent=d[map[i][1]]; a.setAttribute("href", map[i][0]+"?lang="+L); }
+    else { a.textContent=d.main; }
+  });
+})();
+</script>
 </body>
 </html>
