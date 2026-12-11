@@ -127,6 +127,7 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 .foot-base{text-align:center;font-size:12.5px;color:#8fa3c0;margin-top:26px;border-top:1px solid #24365a;padding-top:16px}
 @media(max-width:980px){.hero-grid,.builder{grid-template-columns:1fr}.preview-col{position:static}.tpl-grid{grid-template-columns:repeat(3,1fr)}.feat-grid{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
 @media(max-width:560px){.tpl-grid{grid-template-columns:repeat(2,1fr)}.feat-grid,.steps,.row2,.dl-row{grid-template-columns:1fr}.btn.ghost{margin:8px 0 0}}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:99;background:#25D366;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:15px}
 </style>
 </head>
 <body>
@@ -1058,5 +1059,7 @@ if(paid && new URLSearchParams(location.search).get("paid")==="1"){
   setTimeout(()=>$("paidBanner").scrollIntoView({behavior:"smooth", block:"center"}), 350);
 }
 </script>
+<a class="wa-float" href="https://wa.me/__WA__?text=Bonjour%20AVENIR%20CV%2C%20j%27ai%20une%20question%20sur%20mon%20CV." target="_blank" rel="noopener" aria-label="Nous contacter sur WhatsApp">WhatsApp</a>
+<script>(function(){var c=[51,51,54,56,50,53,55,48,49,54,53];function n(){return c.map(function(x){return String.fromCharCode(x)}).join('')}document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('__WA__')>-1){e.preventDefault();window.open(h.replace('__WA__',n()),'_blank','noopener');}},true);})();</script>
 </body>
 </html>
