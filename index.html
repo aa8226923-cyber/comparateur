@@ -209,7 +209,68 @@ footer.site a:hover{color:#fff;text-decoration:underline}
     "price": "4.99",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
-    "url": "https://cv.ahmadhilal-design.fr/"
+    "url": "https://cv.ahmadhilal-design.fr/",
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "0",
+      "currency": "EUR"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": [
+       "FR",
+       "BE",
+       "CH",
+       "LU",
+       "DE",
+       "ES",
+       "IT",
+       "PT",
+       "NL",
+       "GB",
+       "IE",
+       "US",
+       "CA",
+       "AU",
+       "NZ",
+       "BR",
+       "AE",
+       "SA",
+       "QA",
+       "KW",
+       "EG",
+       "MA",
+       "DZ",
+       "TN",
+       "LB",
+       "JO",
+       "IQ"
+      ]
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      }
+     }
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "FR",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+     "merchantReturnLink": "https://cv.ahmadhilal-design.fr/cgv.html"
+    }
    }
   },
   {
@@ -225,8 +286,70 @@ footer.site a:hover{color:#fff;text-decoration:underline}
     "price": "4.99",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
-    "url": "https://cv.ahmadhilal-design.fr/"
-   }
+    "url": "https://cv.ahmadhilal-design.fr/",
+    "shippingDetails": {
+     "@type": "OfferShippingDetails",
+     "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "0",
+      "currency": "EUR"
+     },
+     "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": [
+       "FR",
+       "BE",
+       "CH",
+       "LU",
+       "DE",
+       "ES",
+       "IT",
+       "PT",
+       "NL",
+       "GB",
+       "IE",
+       "US",
+       "CA",
+       "AU",
+       "NZ",
+       "BR",
+       "AE",
+       "SA",
+       "QA",
+       "KW",
+       "EG",
+       "MA",
+       "DZ",
+       "TN",
+       "LB",
+       "JO",
+       "IQ"
+      ]
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 0,
+       "maxValue": 0,
+       "unitCode": "DAY"
+      }
+     }
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "FR",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+     "merchantReturnLink": "https://cv.ahmadhilal-design.fr/cgv.html"
+    }
+   },
+   "image": "https://www.ahmadhilal-design.fr/assets/logo.png"
   },
   {
    "@type": "FAQPage",
@@ -237,7 +360,7 @@ footer.site a:hover{color:#fff;text-decoration:underline}
      "name": "Combien coûte le CV ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "19 € TTC, en un seul paiement. Il n'y a ni abonnement ni frais supplémentaires. Le prix comprend le PDF A4 de votre CV, la version PNG et la lettre de motivation."
+      "text": "4,99 € TTC, en un seul paiement. Il n'y a ni abonnement ni frais supplémentaires. Le prix comprend le PDF A4 de votre CV, la version PNG et la lettre de motivation."
      }
     },
     {
@@ -586,8 +709,8 @@ function updateSeoMeta(){
     for (var i=1;i<=7;i++){ var q=t('faq'+i+'.q'), a=t('faq'+i+'.a'); if(q && a && q.indexOf('faq')!==0) faq.push({"@type":"Question","name":seoStrip(q),"acceptedAnswer":{"@type":"Answer","text":seoStrip(a)}}); }
     var ld = {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","name":"AVENIR CV","url":base,"inLanguage":L,"publisher":{"@type":"Organization","name":"Ahmad Hilal Design","url":"https://www.ahmadhilal-design.fr/"}},
-      {"@type":"WebApplication","name":"AVENIR CV","url":locUrl,"applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":L,"description":t('meta.desc'),"offers":{"@type":"Offer","price":"4.99","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":locUrl}},
-      {"@type":"Product","name":"AVENIR CV","description":t('meta.desc'),"brand":{"@type":"Brand","name":"Ahmad Hilal Design"},"offers":{"@type":"Offer","price":"4.99","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":locUrl}},
+      {"@type":"WebApplication","name":"AVENIR CV","url":locUrl,"applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":L,"description":t('meta.desc'),"offers":{"@type":"Offer","price":"4.99","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":locUrl,"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":["FR","BE","CH","LU","DE","ES","IT","PT","NL","GB","IE","US","CA","AU","NZ","BR","AE","SA","QA","KW","EG","MA","DZ","TN","LB","JO","IQ"]},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"FR","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted","merchantReturnLink":"https://cv.ahmadhilal-design.fr/cgv.html"}}},
+      {"@type":"Product","name":"AVENIR CV","description":t('meta.desc'),"image":"https://www.ahmadhilal-design.fr/assets/logo.png","brand":{"@type":"Brand","name":"Ahmad Hilal Design"},"offers":{"@type":"Offer","price":"4.99","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":locUrl,"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"0","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":["FR","BE","CH","LU","DE","ES","IT","PT","NL","GB","IE","US","CA","AU","NZ","BR","AE","SA","QA","KW","EG","MA","DZ","TN","LB","JO","IQ"]},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"FR","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted","merchantReturnLink":"https://cv.ahmadhilal-design.fr/cgv.html"}}},
       {"@type":"FAQPage","inLanguage":L,"mainEntity":faq}
     ]};
     var el = document.getElementById('seo-jsonld'); if(el) el.textContent = JSON.stringify(ld);
