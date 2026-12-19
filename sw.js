@@ -1,5 +1,5 @@
 // AVENIR CV - PWA service worker (offline app shell)
-const CACHE = "ahd-avenir-cv-pwa-v4";
+const CACHE = "ahd-avenir-cv-pwa-v5";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./logo.webp"];
 self.addEventListener("install", (event) => {
   event.waitUntil(
